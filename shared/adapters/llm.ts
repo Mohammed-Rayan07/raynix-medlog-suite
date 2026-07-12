@@ -9,6 +9,15 @@ import { withRetry } from '../lib/retry';
 const DEFAULT_MODEL = 'claude-sonnet-5';
 const ANTHROPIC_VERSION = '2023-06-01';
 
+// MODE=mock only: agents register their own canned responses (same shape as
+// shared/fixtures/llm_responses.json) so their demos run deterministically on
+// task-shaped output. Registered keys take precedence over the shared fixture.
+let registeredMockResponses: Record<string, string> = {};
+
+export function registerMockResponses(map: Record<string, string>): void {
+  registeredMockResponses = { ...registeredMockResponses, ...map };
+}
+
 export interface CompleteOptions {
   prompt: string;
   system?: string;
@@ -24,8 +33,10 @@ export interface CompleteOptions {
 /** Run a single completion against Claude and return the text output. */
 export async function complete(opts: CompleteOptions): Promise<string> {
   if (MODE === 'mock') {
-    const canned = loadFixture<Record<string, string>>('llm_responses.json');
     if (opts.mockKey !== undefined) {
+      const registered = registeredMockResponses[opts.mockKey];
+      if (registered !== undefined) return registered;
+      const canned = loadFixture<Record<string, string>>('llm_responses.json');
       const hit = canned[opts.mockKey];
       if (hit !== undefined) return hit;
     }

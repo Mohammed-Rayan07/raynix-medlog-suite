@@ -1,0 +1,19 @@
+{
+  "intent:wa-msg-001": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"ar\"}",
+  "intent:wa-msg-002": "{\"intent\":\"COMPLAINT\",\"category\":\"wrong_item\",\"language\":\"en\"}",
+  "intent:wa-msg-003": "{\"intent\":\"COMPLAINT\",\"category\":\"short_excess\",\"language\":\"ar\"}",
+  "intent:wa-msg-004": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"en\"}",
+  "intent:em-msg-001": "{\"intent\":\"COMPLAINT\",\"category\":\"late_delivery\",\"language\":\"en\"}",
+  "intent:em-msg-002": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"ar\"}",
+
+  "severity:wa-msg-002": "{\"severity\":\"routine\",\"reason\":\"Single-order item mix-up with a replacement requested; no stated patient impact.\"}",
+  "severity:wa-msg-003": "{\"severity\":\"routine\",\"reason\":\"Partial shortage on one invoice with compensation requested; no immediate patient impact stated.\"}",
+  "severity:em-msg-001": "{\"severity\":\"critical\",\"reason\":\"Delivery two days late with procedures scheduled and stock running low — potential patient impact.\"}",
+
+  "respond:wa-msg-001": "شكراً لتواصلكم معنا. تم استلام استفساركم عن حالة الطلب SO-1043، وسيؤكد لكم فريق التوزيع حالة الطلب وموعد التسليم المتوقع خلال ساعات العمل. نعمل على مدار الساعة لخدمة منشآتكم.",
+  "respond:wa-msg-002": "Thank you for letting us know, and we're sorry about the mix-up in order SO-1038. A ticket has been opened for the incorrect glove size (M ordered, S received). Per our replacement policy, our team will arrange the exchange and confirm the details with you shortly.",
+  "respond:wa-msg-003": "نعتذر عن النقص في شحنتكم (فاتورة INV-2207). تم فتح تذكرة لمتابعة الصندوقين الناقصين من الشاش المعقم، وسيتحقق فريقنا من الكمية مقابل سجلات الشحن والتعويض حسب سياسة معالجة النواقص. سنوافيكم بالمستجدات حتى الحل.",
+  "respond:wa-msg-004": "We operate and dispatch around the clock, 24/7. During Eid week delivery windows may be adjusted — our dispatch team will confirm exact slots when you place the order. For a scheduled large order, share your preferred delivery date and we will plan accordingly.",
+  "respond:em-msg-001": "Dear Al-Noor Clinic team, we sincerely apologize for the delay on PO-5521. A ticket has been opened and flagged to our operations team given your scheduled procedures. We are confirming the delivery slot with dispatch and will update you today.",
+  "respond:em-msg-002": "وعليكم السلام ورحمة الله وبركاته، شكراً لتواصلكم. تم استلام استفساركم عن حالة الطلب SO-1051، وسيؤكد لكم فريق التوزيع حالة الطلب وموعد التسليم المتوقع خلال ساعات العمل اليوم."
+}

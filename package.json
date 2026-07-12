@@ -8,7 +8,9 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "demo:foundation": "tsx scripts/demo-foundation.ts"
+    "demo:foundation": "tsx scripts/demo-foundation.ts",
+    "demo:desk": "tsx agents/01-complaint-delivery-desk/demo.ts",
+    "dashboard": "tsx dashboard/index.ts"
   },
   "license": "UNLICENSED",
   "devDependencies": {

@@ -1,0 +1,14 @@
+{
+  "fallback_ack": {
+    "en": "Thank you for your message — we have received it and our support team is looking into it now. We will get back to you shortly.",
+    "ar": "شكراً لرسالتكم — تم استلامها وفريق الدعم يعمل عليها الآن، وسنعود إليكم قريباً."
+  },
+  "other_ack": {
+    "en": "Thank you for reaching out. A member of our team will review your message and follow up with you shortly.",
+    "ar": "شكراً لتواصلكم. سيراجع أحد أعضاء فريقنا رسالتكم ويتواصل معكم قريباً."
+  },
+  "followup": {
+    "en": "Quick update on your ticket {ticket_id}: our team is still working on it and will update you as soon as it is resolved. Thank you for your patience.",
+    "ar": "تحديث سريع بخصوص تذكرتكم {ticket_id}: ما زال فريقنا يعمل على حلّها وسنوافيكم بالمستجدات فور الحل. شكراً لصبركم."
+  }
+}

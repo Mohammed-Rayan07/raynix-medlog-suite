@@ -26,6 +26,8 @@ Each unit ships with an `npm run demo:*` script that proves it end-to-end in `MO
 
 ```bash
 npm run demo:foundation   # Step 0 — exercises every shared adapter + lib
+npm run demo:desk         # P1 — full Complaint & Delivery Desk loop + dashboard
+npm run dashboard         # re-render the KPI dashboard (data/dashboard.html)
 npm run typecheck         # strict TypeScript check
 ```
 

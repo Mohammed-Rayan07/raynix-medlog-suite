@@ -1,0 +1,37 @@
+[
+  {
+    "id": "kb-001",
+    "question": "How can I check my order status? | كيف أتابع حالة طلبي؟",
+    "answer_en": "Share your order number (e.g. SO-1234) with our desk and the dispatch team will confirm the current status and expected delivery window during business hours.",
+    "answer_ar": "شاركنا رقم طلبك (مثال: SO-1234) وسيؤكد لك فريق التوزيع حالة الطلب وموعد التسليم المتوقع خلال ساعات العمل.",
+    "tags": ["order", "status", "track", "delivery", "so", "وين", "طلب", "حالة", "تتبع", "توصيل", "تسليم", "موعد"]
+  },
+  {
+    "id": "kb-002",
+    "question": "What are your delivery hours? | ما هي ساعات التوصيل؟",
+    "answer_en": "We operate and dispatch around the clock, 24/7. During Eid week delivery windows may be adjusted; the dispatch team confirms exact slots per order.",
+    "answer_ar": "نعمل ونوزع على مدار الساعة طوال أيام الأسبوع. خلال أسبوع العيد قد تتغير نوافذ التوصيل ويؤكد فريق التوزيع المواعيد لكل طلب.",
+    "tags": ["hours", "delivery", "schedule", "eid", "weekend", "ساعات", "دوام", "توصيل", "العيد", "مواعيد"]
+  },
+  {
+    "id": "kb-003",
+    "question": "What happens if I receive a wrong item? | ماذا أفعل عند استلام صنف خاطئ؟",
+    "answer_en": "Report the wrong item together with your order number; a ticket is opened and our team arranges a replacement and confirms the exchange details with you.",
+    "answer_ar": "أبلغنا عن الصنف الخاطئ مع رقم الطلب؛ يتم فتح تذكرة ويقوم فريقنا بترتيب الاستبدال وتأكيد التفاصيل معكم.",
+    "tags": ["wrong", "item", "replacement", "exchange", "return", "خطأ", "صنف", "استبدال", "إرجاع", "غلط"]
+  },
+  {
+    "id": "kb-004",
+    "question": "What if my shipment is short or has excess? | ماذا لو كانت الشحنة ناقصة أو زائدة؟",
+    "answer_en": "Report shortages or excess together with the invoice number; the quantity is verified against dispatch records and compensated per the shortage-handling policy.",
+    "answer_ar": "أبلغنا عن النقص أو الزيادة مع رقم الفاتورة؛ يتم التحقق من الكمية مقابل سجلات الشحن والتعويض حسب سياسة معالجة النواقص.",
+    "tags": ["short", "shortage", "missing", "excess", "invoice", "ناقص", "نقص", "ناقصة", "زيادة", "فاتورة", "تعويض", "شحنة"]
+  },
+  {
+    "id": "kb-005",
+    "question": "How do I raise an urgent or critical issue? | كيف أرفع حالة عاجلة؟",
+    "answer_en": "Mark your message URGENT and include the affected order or invoice number; critical cases (patient impact, safety, regulatory) are escalated immediately to the duty manager.",
+    "answer_ar": "اكتب (عاجل) مع رقم الطلب أو الفاتورة المتأثرة؛ الحالات الحرجة (تأثير على المرضى، السلامة، الجهات التنظيمية) تُصعّد فوراً لمدير المناوبة.",
+    "tags": ["urgent", "critical", "emergency", "escalate", "عاجل", "طارئ", "تصعيد", "حرج"]
+  }
+]

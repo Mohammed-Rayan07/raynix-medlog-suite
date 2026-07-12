@@ -63,6 +63,15 @@ export async function updateRecord(table: string, id: string, fields: Fields): P
   return liveAirtable('PATCH', table, id, { fields }) as Promise<StoreRecord>;
 }
 
+/** MOCK ONLY: drop a table so demos start from a deterministic empty state. */
+export async function resetTable(table: string): Promise<void> {
+  if (MODE !== 'mock') {
+    throw new Error('resetTable is mock-only — refusing to wipe live data.');
+  }
+  const file = tableFile(table);
+  if (fs.existsSync(file)) fs.unlinkSync(file);
+}
+
 // ─── Mock branch: JSON file per table ────────────────────────────────────────
 
 function tableFile(table: string): string {

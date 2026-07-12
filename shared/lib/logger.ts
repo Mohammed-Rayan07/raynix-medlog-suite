@@ -46,6 +46,11 @@ export function logKpiEvent(event_type: string, data: KpiEventInput = {}): KpiEv
   return event;
 }
 
+/** Demo helper: clear the KPI event log for a deterministic run. */
+export function clearKpiEvents(): void {
+  if (fs.existsSync(KPI_FILE)) fs.unlinkSync(KPI_FILE);
+}
+
 /** Read all logged KPI events (used by the dashboard). */
 export function readKpiEvents(): KpiEvent[] {
   if (!fs.existsSync(KPI_FILE)) return [];

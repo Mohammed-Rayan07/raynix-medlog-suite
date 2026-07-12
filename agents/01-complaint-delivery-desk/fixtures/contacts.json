@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Al-Noor Clinic Procurement",
+    "outlet": "Al-Noor Clinic — Riyadh",
+    "phone": "+966500111222",
+    "email": "procurement@alnoor-clinic.example.sa",
+    "language_pref": "ar"
+  },
+  {
+    "name": "Sunrise Pharmacy Orders",
+    "outlet": "Sunrise Pharmacy — Jeddah",
+    "phone": "+966500333444",
+    "email": "orders@sunrise-pharmacy.example.sa",
+    "language_pref": "en"
+  },
+  {
+    "name": "مستوصف الشفاء — الإدارة",
+    "outlet": "مستوصف الشفاء — الدمام",
+    "phone": "+966500555666",
+    "email": "admin@alshifa-center.example.sa",
+    "language_pref": "ar"
+  },
+  {
+    "name": "City Care Clinic Reception",
+    "outlet": "City Care Clinic — Khobar",
+    "phone": "+966500777888",
+    "email": "info@citycare-clinic.example.sa",
+    "language_pref": "en"
+  }
+]
