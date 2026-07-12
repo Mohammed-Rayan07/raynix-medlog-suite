@@ -1,0 +1,30 @@
+[
+  {
+    "id": "daily-ops",
+    "name": "Daily Operations Report",
+    "schedule": "daily",
+    "sections": [
+      { "id": "delivery_status", "title": "Delivery status", "source": "delivery_status" },
+      { "id": "stock_position", "title": "Stock position", "source": "stock_position" },
+      { "id": "open_pos", "title": "Open purchase orders", "source": "open_pos" }
+    ],
+    "recipients": [
+      { "name": "Operations Manager", "channel": "email", "address": "ops-manager@raynix-mock.example" },
+      { "name": "Ops WhatsApp group", "channel": "whatsapp", "address": "+966500000002" }
+    ]
+  },
+  {
+    "id": "monthly-summary",
+    "name": "Month-End Summary Report",
+    "schedule": "monthly",
+    "sections": [
+      { "id": "monthly_po_grn", "title": "Procurement & receiving summary", "source": "monthly_po_grn" },
+      { "id": "inventory_position", "title": "Inventory position", "source": "stock_position" },
+      { "id": "kpi_summary", "title": "Operational KPI summary", "source": "kpi_summary" }
+    ],
+    "recipients": [
+      { "name": "General Manager", "channel": "email", "address": "gm@raynix-mock.example" },
+      { "name": "Finance", "channel": "email", "address": "finance@raynix-mock.example" }
+    ]
+  }
+]

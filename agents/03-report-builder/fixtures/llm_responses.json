@@ -1,0 +1,7 @@
+{
+  "narrative:daily-ops:delivery_status": "Three trips are on the board today: one delivered on schedule to City Care Clinic, one en route to Al-Noor Clinic due 09:00, and TRIP-302 to Sunrise Pharmacy running behind its 08:30 ETA. The delayed outlet should receive a proactive notification once the driver's revised arrival is confirmed.",
+  "narrative:daily-ops:stock_position": "Two of the six active SKUs are below reorder point: sterile gauze at 90 on hand against a reorder point of 150 (about 3.6 days of cover) and IV cannulation kits at 35 against 60 (about 2.9 days). Both are flagged as critical items, so procurement attention is recommended today.",
+  "narrative:daily-ops:open_pos": "Three purchase orders remain open with 7150.00 SAR outstanding in total: PO-5522 awaits 20 syringe boxes (2400.00 SAR), PO-5523 awaits 10 IV kits (1450.00 SAR), and PO-5524 for N95 masks (3300.00 SAR) has no receipts booked yet.",
+  "narrative:monthly-summary:monthly_po_grn": "Procurement issued 4 purchase orders this period totalling 19000.00 SAR. Goods receipts captured 11850.00 SAR of incoming stock across 3 deliveries, leaving 7150.00 SAR outstanding — mostly the unreceived N95 order and the balance of syringes and IV kits.",
+  "narrative:monthly-summary:inventory_position": "The period closes with six active SKUs, of which two critical items — sterile gauze and IV cannulation kits — sit below their reorder points with roughly three days of cover each. The remaining four SKUs are comfortably above reorder levels."
+}
