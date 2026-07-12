@@ -1,0 +1,19 @@
+{
+  "name": "raynix-medlog-suite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Raynix Medical-Logistics AI Agent Suite — 8 plug-and-play agents (mock-first, TypeScript)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "dotenv": "^17.4.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  }
+}
