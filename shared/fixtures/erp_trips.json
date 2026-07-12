@@ -1,0 +1,29 @@
+[
+  {
+    "id": "TRIP-301",
+    "driver_id": "DRV-11",
+    "driver_name": "Ahmed Al-Qahtani",
+    "outlet": "Al-Noor Clinic — Riyadh",
+    "eta": "2026-07-12T09:00:00Z",
+    "status": "en_route",
+    "last_checkin": null
+  },
+  {
+    "id": "TRIP-302",
+    "driver_id": "DRV-14",
+    "driver_name": "Mohammed Farsi",
+    "outlet": "Sunrise Pharmacy — Jeddah",
+    "eta": "2026-07-12T08:30:00Z",
+    "status": "delayed",
+    "last_checkin": "2026-07-12T08:45:00Z"
+  },
+  {
+    "id": "TRIP-303",
+    "driver_id": "DRV-09",
+    "driver_name": "Yousef Harbi",
+    "outlet": "City Care Clinic — Khobar",
+    "eta": "2026-07-12T07:00:00Z",
+    "status": "delivered",
+    "last_checkin": "2026-07-12T06:55:00Z"
+  }
+]

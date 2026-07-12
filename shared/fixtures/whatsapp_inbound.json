@@ -1,0 +1,34 @@
+[
+  {
+    "id": "wa-msg-001",
+    "channel": "whatsapp",
+    "from": "+966500111222",
+    "name": "Al-Noor Clinic — Riyadh",
+    "body": "وين طلبي؟ المفروض يوصل اليوم الصباح، رقم الطلب SO-1043",
+    "received_at": "2026-07-12T06:45:00Z"
+  },
+  {
+    "id": "wa-msg-002",
+    "channel": "whatsapp",
+    "from": "+966500333444",
+    "name": "Sunrise Pharmacy — Jeddah",
+    "body": "We received the wrong item in order SO-1038 — we ordered surgical gloves size M but got size S. We need a replacement urgently before Sunday's clinic day.",
+    "received_at": "2026-07-12T07:02:00Z"
+  },
+  {
+    "id": "wa-msg-003",
+    "channel": "whatsapp",
+    "from": "+966500555666",
+    "name": "مستوصف الشفاء — الدمام",
+    "body": "الشحنة وصلت ناقصة صندوقين شاش معقم من أصل ١٠ صناديق، رقم الفاتورة INV-2207. نرجو التعويض بأسرع وقت.",
+    "received_at": "2026-07-12T07:15:00Z"
+  },
+  {
+    "id": "wa-msg-004",
+    "channel": "whatsapp",
+    "from": "+966500777888",
+    "name": "City Care Clinic — Khobar",
+    "body": "What are your delivery hours during Eid week? We want to schedule a large order.",
+    "received_at": "2026-07-11T22:30:00Z"
+  }
+]

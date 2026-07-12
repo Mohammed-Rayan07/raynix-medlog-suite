@@ -1,0 +1,21 @@
+[
+  {
+    "id": "PO-5521",
+    "supplier": "Gulf Medical Supplies Co.",
+    "line_items": [
+      { "sku": "SKU-GLV-M", "desc": "Surgical gloves size M (box of 100)", "qty": 50, "unit_price": 85.0, "line_total": 4250.0 }
+    ],
+    "total": 4250.0,
+    "status": "open"
+  },
+  {
+    "id": "PO-5522",
+    "supplier": "Riyadh Pharma Trading",
+    "line_items": [
+      { "sku": "SKU-GZE-10", "desc": "Sterile gauze 10x10cm (box of 50)", "qty": 100, "unit_price": 32.5, "line_total": 3250.0 },
+      { "sku": "SKU-SYR-5", "desc": "Syringe 5ml luer-lock (box of 200)", "qty": 20, "unit_price": 120.0, "line_total": 2400.0 }
+    ],
+    "total": 5650.0,
+    "status": "partially_received"
+  }
+]

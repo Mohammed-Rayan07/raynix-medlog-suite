@@ -1,0 +1,6 @@
+{
+  "ping": "pong — mock LLM adapter is wired correctly.",
+  "intent_sample_complaint_en": "{\"intent\":\"COMPLAINT\",\"category\":\"wrong_item\",\"language\":\"en\"}",
+  "intent_sample_status_ar": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"ar\"}",
+  "severity_sample_critical": "{\"severity\":\"critical\",\"reason\":\"Shortage affects scheduled procedures at a clinic — patient impact.\"}"
+}

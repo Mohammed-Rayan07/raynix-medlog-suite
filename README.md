@@ -22,13 +22,14 @@ cp .env.example .env   # defaults to MODE=mock — no real keys needed
 
 ## Run
 
-Nothing is runnable yet — this is the bare project skeleton. As each unit is built it ships with its own `npm run demo:*` script (e.g. `npm run demo:foundation`) that proves it end-to-end in `MODE=mock`.
-
-Type-check the project:
+Each unit ships with an `npm run demo:*` script that proves it end-to-end in `MODE=mock` with zero live credentials.
 
 ```bash
-npm run typecheck
+npm run demo:foundation   # Step 0 — exercises every shared adapter + lib
+npm run typecheck         # strict TypeScript check
 ```
+
+See [shared/README.md](shared/README.md) for what the foundation contains and exactly what to connect for live mode.
 
 ## Structure
 

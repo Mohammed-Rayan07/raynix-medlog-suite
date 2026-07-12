@@ -1,0 +1,8 @@
+[
+  { "sku": "SKU-GLV-M", "desc": "Surgical gloves size M (box of 100)", "on_hand": 420, "reorder_point": 200, "is_critical": true },
+  { "sku": "SKU-GZE-10", "desc": "Sterile gauze 10x10cm (box of 50)", "on_hand": 90, "reorder_point": 150, "is_critical": true },
+  { "sku": "SKU-SYR-5", "desc": "Syringe 5ml luer-lock (box of 200)", "on_hand": 1200, "reorder_point": 400, "is_critical": false },
+  { "sku": "SKU-IVK-01", "desc": "IV cannulation kit", "on_hand": 35, "reorder_point": 60, "is_critical": true },
+  { "sku": "SKU-MSK-N95", "desc": "N95 respirator mask (box of 20)", "on_hand": 800, "reorder_point": 300, "is_critical": false },
+  { "sku": "SKU-ALC-70", "desc": "Alcohol swabs 70% (box of 200)", "on_hand": 260, "reorder_point": 250, "is_critical": false }
+]

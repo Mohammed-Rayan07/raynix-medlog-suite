@@ -11,6 +11,9 @@ dist/
 build/
 *.tsbuildinfo
 
+# Runtime data (mock store tables, KPI event log)
+data/
+
 # Logs
 *.log
 npm-debug.log*

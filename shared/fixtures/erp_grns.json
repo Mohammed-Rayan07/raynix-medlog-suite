@@ -1,0 +1,10 @@
+[
+  {
+    "id": "GRN-9001",
+    "po_ref": "PO-5522",
+    "received_items": [
+      { "sku": "SKU-GZE-10", "qty": 100 }
+    ],
+    "received_at": "2026-07-10T09:00:00Z"
+  }
+]
