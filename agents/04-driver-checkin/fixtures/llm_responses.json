@@ -1,0 +1,7 @@
+{
+  "checkin_parse:reply-301": "{\"status\":\"en_route\",\"delay_min\":0,\"note\":\"Driver is on the way, about 20 minutes out.\"}",
+  "checkin_parse:reply-302": "{\"status\":\"delayed\",\"delay_min\":45,\"note\":\"Held at a highway checkpoint.\"}",
+
+  "outlet_notice:TRIP-302": "Dear Sunrise Pharmacy team, your delivery on trip TRIP-302 is running about 45 minutes behind its 08:30 arrival window due to a hold at a highway checkpoint. We apologize for the inconvenience and will confirm the updated arrival time as soon as the driver clears.",
+  "outlet_notice:TRIP-998": "عزيزي فريق مستوصف الشفاء، نعتذر عن التأخر في شحنتكم (رحلة TRIP-998) عن الموعد المحدد صباح اليوم. نتابع مع السائق الآن وسنؤكد لكم موعد الوصول المحدث في أقرب وقت."
+}

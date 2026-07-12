@@ -1,0 +1,7 @@
+{
+  "checkin_question": "مرحباً {driver}، ما حالة الرحلة {trip_id}؟ / Hi {driver}, what is the status of trip {trip_id}?",
+  "outlet_notice_fallback": {
+    "en": "Dear {outlet} team, your delivery (trip {trip_id}) is running behind schedule. We apologize for the inconvenience and will confirm the updated arrival time shortly.",
+    "ar": "عزيزي فريق {outlet}، شحنتكم (رحلة {trip_id}) متأخرة عن الموعد المحدد. نعتذر عن الإزعاج وسنؤكد لكم موعد الوصول المحدث قريباً."
+  }
+}

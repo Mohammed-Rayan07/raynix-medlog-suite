@@ -12,6 +12,7 @@
     "demo:desk": "tsx agents/01-complaint-delivery-desk/demo.ts",
     "demo:invoices": "tsx agents/02-invoice-matching/demo.ts",
     "demo:reports": "tsx agents/03-report-builder/demo.ts",
+    "demo:checkin": "tsx agents/04-driver-checkin/demo.ts",
     "dashboard": "tsx dashboard/index.ts"
   },
   "license": "UNLICENSED",
