@@ -9,7 +9,7 @@ import { processMessage, registerDeskMockLlm } from './desk';
 import { followUpOpenTickets } from './tickets';
 import type { CycleReport, ProcessOutcome } from './types';
 
-export { processMessage, registerDeskMockLlm } from './desk';
+export { processMessage, registerDeskMockLlm, registerStatusTool } from './desk';
 export { ackEscalation, followUpOpenTickets, resolveTicket } from './tickets';
 export { deskConfig } from './config';
 

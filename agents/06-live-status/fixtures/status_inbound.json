@@ -1,0 +1,59 @@
+[
+  {
+    "id": "ls-msg-000",
+    "channel": "whatsapp",
+    "from": "+966500333444",
+    "name": "Sunrise Pharmacy — Jeddah",
+    "body": "Any update on TRIP-302 please?",
+    "received_at": "2026-07-12T08:50:00Z"
+  },
+  {
+    "id": "ls-msg-001",
+    "channel": "whatsapp",
+    "from": "+966500333444",
+    "name": "Sunrise Pharmacy — Jeddah",
+    "body": "Any update on TRIP-302 please?",
+    "received_at": "2026-07-12T08:55:00Z"
+  },
+  {
+    "id": "ls-msg-002",
+    "channel": "whatsapp",
+    "from": "+966500111222",
+    "name": "Al-Noor Clinic — Riyadh",
+    "body": "متى توصل شحنتنا اليوم؟",
+    "received_at": "2026-07-12T08:20:00Z"
+  },
+  {
+    "id": "ls-msg-003",
+    "channel": "email",
+    "from": "orders@sunrise-pharmacy.example.sa",
+    "name": "Sunrise Pharmacy Orders",
+    "subject": "Sterile gauze availability",
+    "body": "Do you have sterile gauze in stock? We need 20 boxes urgently.",
+    "received_at": "2026-07-12T09:05:00Z"
+  },
+  {
+    "id": "ls-msg-004",
+    "channel": "whatsapp",
+    "from": "+966500555666",
+    "name": "مستوصف الشفاء — الدمام",
+    "body": "هل القفازات متوفرة عندكم حالياً؟",
+    "received_at": "2026-07-12T09:10:00Z"
+  },
+  {
+    "id": "ls-msg-005",
+    "channel": "whatsapp",
+    "from": "+966500777888",
+    "name": "City Care Clinic — Khobar",
+    "body": "Where is order SO-9999? It was due this morning.",
+    "received_at": "2026-07-12T09:15:00Z"
+  },
+  {
+    "id": "ls-msg-006",
+    "channel": "whatsapp",
+    "from": "+966500111222",
+    "name": "Al-Noor Clinic — Riyadh",
+    "body": "Is TRIP-301 still arriving today? And do you have alcohol swabs available?",
+    "received_at": "2026-07-12T09:20:00Z"
+  }
+]

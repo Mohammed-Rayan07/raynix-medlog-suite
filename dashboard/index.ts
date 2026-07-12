@@ -104,6 +104,7 @@ function renderHtml(
   const tiles = [
     statTile('Messages received', String(countEvents(events, 'message_received'))),
     statTile('FAQ / status answered', String(countEvents(events, 'faq_answered'))),
+    statTile('Live status answered', String(countEvents(events, 'status_answered_live')), 'via P6 lookups'),
     statTile('Tickets opened', String(countEvents(events, 'ticket_opened')), `${openNow} still open`),
     statTile('Escalations', String(countEvents(events, 'ticket_escalated'))),
     statTile('Follow-ups sent', String(countEvents(events, 'followup_sent'))),

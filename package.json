@@ -14,6 +14,7 @@
     "demo:reports": "tsx agents/03-report-builder/demo.ts",
     "demo:checkin": "tsx agents/04-driver-checkin/demo.ts",
     "demo:stockout": "tsx agents/05-stockout-warning/demo.ts",
+    "demo:livestatus": "tsx agents/06-live-status/demo.ts",
     "dashboard": "tsx dashboard/index.ts"
   },
   "license": "UNLICENSED",

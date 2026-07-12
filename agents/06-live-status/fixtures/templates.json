@@ -1,0 +1,32 @@
+{
+  "delivery": {
+    "status": {
+      "en_route": { "en": "on the way to you", "ar": "في الطريق إليكم" },
+      "delayed": {
+        "en": "running behind schedule — our dispatch team is following up",
+        "ar": "متأخرة عن الموعد وفريق التوزيع يتابعها"
+      },
+      "delivered": { "en": "delivered", "ar": "تم تسليمها" }
+    },
+    "line": {
+      "en": "Delivery {trip} to {outlet} is {status}",
+      "ar": "الشحنة {trip} إلى {outlet} {status}"
+    },
+    "eta": { "en": " (expected arrival {eta})", "ar": " (الوصول المتوقع {eta})" }
+  },
+  "stock": {
+    "in_stock": {
+      "en": "{desc}: in stock ({on_hand} units available).",
+      "ar": "{desc}: متوفر لدينا ({on_hand} وحدة)."
+    },
+    "low_stock": {
+      "en": "{desc}: limited stock right now ({on_hand} units) — please confirm the required quantity with our team.",
+      "ar": "{desc}: الكمية محدودة حالياً ({on_hand} وحدة) — نرجو تأكيد الكمية المطلوبة مع فريقنا."
+    }
+  },
+  "greeting": { "en": "Thank you for reaching out.", "ar": "شكراً لتواصلكم." },
+  "closing": {
+    "en": "We remain at your service around the clock.",
+    "ar": "نبقى في خدمتكم على مدار الساعة."
+  }
+}

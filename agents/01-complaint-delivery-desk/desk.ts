@@ -4,8 +4,8 @@
 // routing, matching, and math are deterministic code.
 import { MODE } from '../../shared/config/env';
 import * as llm from '../../shared/adapters/llm';
-import { detectLanguage } from '../../shared/lib/language';
 import { info } from '../../shared/lib/logger';
+import { withFallback } from '../../shared/lib/retry';
 import type { InboundMessage } from '../../shared/types/index';
 import { classifyIntent, classifySeverity } from './classify';
 import { loadAgentFixture, loadTemplates } from './config';
@@ -20,13 +20,23 @@ import {
   upsertContact,
   wasProcessed,
 } from './tickets';
-import type { ContactFields, ProcessOutcome, TicketFields } from './types';
+import type { ContactFields, ProcessOutcome, StatusTool, TicketFields } from './types';
 
 /** MODE=mock: register this agent's canned Claude outputs for its fixtures. */
 export function registerDeskMockLlm(): void {
   if (MODE === 'mock') {
     llm.registerMockResponses(loadAgentFixture<Record<string, string>>('llm_responses.json'));
   }
+}
+
+// Optional live-status tool (P6 plugs in here). When none is registered the
+// desk answers status queries from the KB exactly as before — the enterprise
+// data source is a plug-in enhancement, never a dependency.
+let statusTool: StatusTool | null = null;
+
+export function registerStatusTool(tool: StatusTool): void {
+  statusTool = tool;
+  info('desk', `Live-status tool registered: ${tool.name}.`);
 }
 
 export async function processMessage(msg: InboundMessage, now: Date): Promise<ProcessOutcome> {
@@ -76,6 +86,21 @@ export async function processMessage(msg: InboundMessage, now: Date): Promise<Pr
       outcome = { messageId: msg.id, intent, action: 'ticket_opened', ticketId: ticket.id, replyPreview: reply };
     }
   } else if (intent === 'FAQ_STATUS') {
+    // Live lookup first when a status tool is plugged in (P6); a tool failure
+    // or an unresolvable query falls back to the KB path below.
+    const live = statusTool
+      ? await withFallback(`desk.status.${msg.id}`, () => statusTool!.answer(msg, outlet, language), null)
+      : null;
+    if (live) {
+      await sendReply(msg, live.reply);
+      await logKpi('status_answered_live', {
+        meta: { message_id: msg.id, language, tool: statusTool!.name, kinds: live.kinds },
+      });
+      info('desk', `${msg.id} answered from live ${live.kinds.join('+')} data (${live.facts.length} record(s)).`);
+      await markProcessed(msg.id);
+      return { messageId: msg.id, intent, action: 'status_answered', replyPreview: live.reply };
+    }
+
     const kb = await loadKb();
     const snippets = findKbSnippets(kb, msg.body, language);
     if (snippets.length > 0) {

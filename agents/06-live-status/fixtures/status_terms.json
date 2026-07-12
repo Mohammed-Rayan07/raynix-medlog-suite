@@ -1,0 +1,13 @@
+{
+  "delivery": [
+    "order", "delivery", "shipment", "trip", "driver", "arrive", "arriving",
+    "arrival", "eta", "track", "tracking", "late", "delayed", "dispatch",
+    "وين", "طلب", "طلبي", "طلبنا", "شحنة", "شحنتي", "شحنتنا", "توصيل",
+    "تسليم", "سائق", "وصول", "توصل", "متاخر", "متأخر", "تتبع"
+  ],
+  "stock": [
+    "stock", "available", "availability", "supply", "inventory", "have",
+    "carry", "quantity", "متوفر", "متوفرة", "توفر", "مخزون", "كمية",
+    "عندكم", "لديكم", "متاح", "متاحة"
+  ]
+}

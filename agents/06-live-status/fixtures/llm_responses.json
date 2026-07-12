@@ -1,0 +1,17 @@
+{
+  "intent:ls-msg-000": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"en\"}",
+  "intent:ls-msg-001": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"en\"}",
+  "intent:ls-msg-002": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"ar\"}",
+  "intent:ls-msg-003": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"en\"}",
+  "intent:ls-msg-004": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"ar\"}",
+  "intent:ls-msg-005": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"en\"}",
+  "intent:ls-msg-006": "{\"intent\":\"FAQ_STATUS\",\"category\":\"\",\"language\":\"en\"}",
+
+  "status:ls-msg-001": "Thank you for checking in. TRIP-302 to Sunrise Pharmacy — Jeddah is currently running behind schedule; the driver's last check-in was at 08:45 and our dispatch team is following up on the revised arrival (original ETA 08:30). We will keep you updated.",
+  "status:ls-msg-002": "شكراً لتواصلكم. شحنتكم TRIP-301 في الطريق إليكم الآن مع السائق أحمد القحطاني، والوصول المتوقع الساعة 09:00 صباح اليوم. نبقى في خدمتكم.",
+  "status:ls-msg-003": "Thank you for reaching out. Sterile gauze 10x10cm (box of 50) is in limited stock right now (90 units on hand), so please confirm the required quantity with our team and we will prioritize your order.",
+  "status:ls-msg-004": "شكراً لتواصلكم. نعم، القفازات الجراحية مقاس M متوفرة لدينا حالياً (420 وحدة في المخزون)، ويسعدنا تجهيز طلبكم في أي وقت.",
+  "status:ls-msg-006": "Thank you for checking. TRIP-301 is on the way to you and expected to arrive around 09:00 today. Alcohol swabs 70% (box of 200) are in stock (260 units available), so we can add them to your next order.",
+
+  "respond:ls-msg-005": "Thank you for reaching out about order SO-9999. Our dispatch team is checking its current status against this morning's delivery schedule and will confirm the expected delivery window with you shortly."
+}

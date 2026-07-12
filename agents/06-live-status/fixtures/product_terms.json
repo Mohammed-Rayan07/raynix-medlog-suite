@@ -1,0 +1,8 @@
+[
+  { "sku": "SKU-GLV-M", "terms": ["glove", "gloves", "قفاز", "قفازات"] },
+  { "sku": "SKU-GZE-10", "terms": ["gauze", "شاش"] },
+  { "sku": "SKU-SYR-5", "terms": ["syringe", "syringes", "حقنة", "حقن", "سرنجة", "سرنجات", "محاقن"] },
+  { "sku": "SKU-IVK-01", "terms": ["cannula", "cannulation", "كانيولا", "مغذي", "وريدي"] },
+  { "sku": "SKU-MSK-N95", "terms": ["mask", "masks", "n95", "respirator", "كمام", "كمامة", "كمامات"] },
+  { "sku": "SKU-ALC-70", "terms": ["swab", "swabs", "alcohol", "مسحة", "مسحات", "كحول"] }
+]
