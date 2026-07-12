@@ -1,0 +1,65 @@
+[
+  {
+    "id": "DOC-001",
+    "doc_type": "warehouse_license",
+    "title": "Warehouse operating license (SFDA)",
+    "location": "sharepoint://compliance/licenses/warehouse-license-2026.pdf",
+    "valid_until": "2027-01-31"
+  },
+  {
+    "id": "DOC-002",
+    "doc_type": "temperature_logs",
+    "title": "Cold-chain temperature logs — June 2026",
+    "location": "drive://operations/temperature/2026-06.xlsx",
+    "valid_until": null
+  },
+  {
+    "id": "DOC-003",
+    "doc_type": "pest_control_records",
+    "title": "Pest-control service report — Q2 2026",
+    "location": "sharepoint://facilities/pest-control-q2-2026.pdf",
+    "valid_until": "2026-08-01"
+  },
+  {
+    "id": "DOC-004",
+    "doc_type": "recall_procedure",
+    "title": "Product recall SOP v3",
+    "location": "sharepoint://qa/sops/recall-sop-v3.pdf",
+    "valid_until": null
+  },
+  {
+    "id": "DOC-005",
+    "doc_type": "calibration_certificates",
+    "title": "Thermometer calibration certificates — 2025 batch",
+    "location": "sharepoint://qa/calibration/thermometers-2025.pdf",
+    "valid_until": "2026-06-30"
+  },
+  {
+    "id": "DOC-006",
+    "doc_type": "calibration_certificates",
+    "title": "Thermometer calibration certificates — 2026 batch",
+    "location": "sharepoint://qa/calibration/thermometers-2026.pdf",
+    "valid_until": "2026-12-31"
+  },
+  {
+    "id": "DOC-007",
+    "doc_type": "recall_drill_report",
+    "title": "Mock recall drill report — May 2026",
+    "location": "drive://qa/recall-drill-2026-05.pdf",
+    "valid_until": "2026-11-30"
+  },
+  {
+    "id": "DOC-008",
+    "doc_type": "outlet_contact_list",
+    "title": "Outlet contact master list",
+    "location": "airtable://base/outlets",
+    "valid_until": null
+  },
+  {
+    "id": "DOC-009",
+    "doc_type": "insurance_certificate",
+    "title": "Warehouse insurance certificate 2026",
+    "location": "sharepoint://finance/insurance-2026.pdf",
+    "valid_until": "2026-12-31"
+  }
+]

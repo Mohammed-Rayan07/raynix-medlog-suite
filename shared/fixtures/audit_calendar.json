@@ -1,0 +1,20 @@
+[
+  {
+    "id": "AUD-2026-001",
+    "audit_type": "SFDA_GDP",
+    "auditor": "SFDA — Good Distribution Practice inspection",
+    "scheduled_for": "2026-08-15"
+  },
+  {
+    "id": "AUD-2026-002",
+    "audit_type": "SFDA_RECALL_READINESS",
+    "auditor": "SFDA — recall readiness review",
+    "scheduled_for": "2026-09-01"
+  },
+  {
+    "id": "AUD-2026-003",
+    "audit_type": "ISO_9001",
+    "auditor": "External certification body",
+    "scheduled_for": "2026-10-05"
+  }
+]

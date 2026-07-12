@@ -1,6 +1,7 @@
 // Step 0 demo — proves every shared foundation piece works in MODE=mock.
 // Run with: npm run demo:foundation
 import { MODE } from '../shared/config/env';
+import * as docs from '../shared/adapters/docs';
 import * as email from '../shared/adapters/email';
 import * as erp from '../shared/adapters/erp';
 import * as llm from '../shared/adapters/llm';
@@ -122,7 +123,12 @@ async function main(): Promise<void> {
   check('GRNs fixture loads and every GRN references a PO', grns.length === 3 && grns.every((g) => pos.some((p) => p.id === g.po_ref)));
   check('Trips fixture loads', trips.length === 3 && trips.some((t) => t.status === 'delayed'));
 
-  section('9. Resilience helpers (shared/lib/retry)');
+  section('9. Docs read adapter (document repository + audit calendar, mock)');
+  const [documents, audits] = await Promise.all([docs.listDocuments(), docs.getScheduledAudits()]);
+  check('Document index fixture loads', documents.length === 9 && documents.every((d) => d.doc_type.length > 0 && d.location.length > 0));
+  check('Audit calendar fixture loads', audits.length === 3 && audits.every((a) => /^\d{4}-\d{2}-\d{2}$/.test(a.scheduled_for)));
+
+  section('10. Resilience helpers (shared/lib/retry)');
   let attempts = 0;
   const retried = await withRetry(
     'demo.flaky',

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "REQ-GDP",
+    "audit_type": "SFDA_GDP",
+    "required_docs": [
+      "warehouse_license",
+      "temperature_logs",
+      "pest_control_records",
+      "staff_training_records",
+      "recall_procedure",
+      "calibration_certificates"
+    ]
+  },
+  {
+    "id": "REQ-RCL",
+    "audit_type": "SFDA_RECALL_READINESS",
+    "required_docs": ["recall_procedure", "recall_drill_report", "outlet_contact_list"]
+  }
+]

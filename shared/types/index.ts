@@ -104,3 +104,24 @@ export interface Trip {
   status: 'en_route' | 'delayed' | 'delivered';
   last_checkin: string | null;
 }
+
+// ─── Document repository / audit models (P7) ─────────────────────────────────
+
+/** One indexed document in the repository (DocIndex in the SPEC data model). */
+export interface DocIndexEntry {
+  id: string;
+  doc_type: string;
+  title: string;
+  location: string;
+  /** Expiry date (YYYY-MM-DD); null = does not expire (e.g. SOPs, lists). */
+  valid_until: string | null;
+}
+
+/** One scheduled audit from the compliance calendar. */
+export interface ScheduledAudit {
+  id: string;
+  audit_type: string;
+  auditor: string;
+  /** Audit date (YYYY-MM-DD). */
+  scheduled_for: string;
+}
