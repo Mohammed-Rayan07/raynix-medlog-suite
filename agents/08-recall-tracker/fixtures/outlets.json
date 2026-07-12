@@ -1,0 +1,31 @@
+[
+  {
+    "id": "OUT-001",
+    "name": "Al-Noor Clinic — Riyadh",
+    "contacts": [
+      { "channel": "whatsapp", "address": "+966500111222", "language": "ar" },
+      { "channel": "email", "address": "procurement@alnoor-clinic.example.sa", "language": "ar" }
+    ]
+  },
+  {
+    "id": "OUT-002",
+    "name": "Sunrise Pharmacy — Jeddah",
+    "contacts": [
+      { "channel": "whatsapp", "address": "+966500333444", "language": "en" },
+      { "channel": "email", "address": "orders@sunrise-pharmacy.example.sa", "language": "en" }
+    ]
+  },
+  {
+    "id": "OUT-003",
+    "name": "مستوصف الشفاء — الدمام",
+    "contacts": [{ "channel": "whatsapp", "address": "+966500555666", "language": "ar" }]
+  },
+  {
+    "id": "OUT-005",
+    "name": "City Care Clinic — Khobar",
+    "contacts": [
+      { "channel": "whatsapp", "address": "+966500777888", "language": "en" },
+      { "channel": "email", "address": "info@citycare-clinic.example.sa", "language": "en" }
+    ]
+  }
+]

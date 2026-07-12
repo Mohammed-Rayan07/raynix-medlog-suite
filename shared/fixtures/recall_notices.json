@@ -1,0 +1,26 @@
+[
+  {
+    "id": "RCL-2026-101",
+    "product": "Sterile gauze 10x10cm (box of 50)",
+    "batch": "GZ-2206-B",
+    "severity": "critical",
+    "deadline": "2026-07-13T06:00:00Z",
+    "instructions": {
+      "en": "Stop dispensing batch GZ-2206-B immediately, quarantine remaining stock, and await collection by our logistics team.",
+      "ar": "أوقفوا صرف التشغيلة GZ-2206-B فوراً، واعزلوا الكمية المتبقية، وانتظروا استلامها من فريق التوزيع لدينا."
+    },
+    "affected_outlet_ids": ["OUT-001", "OUT-002", "OUT-003"]
+  },
+  {
+    "id": "RCL-2026-102",
+    "product": "Alcohol swabs 70% (box of 200)",
+    "batch": "AL-2601",
+    "severity": "routine",
+    "deadline": "2026-07-15T06:00:00Z",
+    "instructions": {
+      "en": "Check remaining stock of batch AL-2601 and set affected boxes aside; a replacement shipment will follow.",
+      "ar": "تحققوا من المخزون المتبقي من التشغيلة AL-2601 وضعوا الصناديق المتأثرة جانباً؛ ستصلكم شحنة بديلة."
+    },
+    "affected_outlet_ids": ["OUT-002", "OUT-004"]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "severity_label": {
+    "critical": { "en": "URGENT", "ar": "عاجل" },
+    "routine": { "en": "Routine", "ar": "اعتيادي" }
+  },
+  "notice": {
+    "en": "🚨 PRODUCT RECALL ({severity}) — {recall_id}\nProduct: {product}\nBatch: {batch}\n{instructions}\nPlease acknowledge receipt of this notice before {deadline} by replying CONFIRM {recall_id}.",
+    "ar": "🚨 استدعاء منتج ({severity}) — {recall_id}\nالمنتج: {product}\nالتشغيلة: {batch}\n{instructions}\nنرجو تأكيد استلام هذا الإشعار قبل {deadline} بالرد: CONFIRM {recall_id}."
+  },
+  "email_subject": {
+    "en": "PRODUCT RECALL {recall_id} — {product} (batch {batch}) — acknowledgement required",
+    "ar": "استدعاء منتج {recall_id} — {product} (تشغيلة {batch}) — يلزم تأكيد الاستلام"
+  }
+}

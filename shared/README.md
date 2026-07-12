@@ -12,6 +12,7 @@ The core every agent imports. Nothing here is agent-specific; all eight agents r
   - `notifier.ts` — manager escalation over WhatsApp + email with graceful per-channel fallback
   - `erp.ts` — read-only ERP/WMS module (inventory, consumption, POs, GRNs, trips); optional — P1 runs without it
   - `docs.ts` — read-only document repository (SharePoint/Drive index) + audit calendar; optional — used by P7
+  - `recalls.ts` — read-only recall-notice source (SFDA/supplier feed); optional — used by P8
 - **`config/env.ts`** — loads `.env`, exposes `MODE` and `requireEnv`/`optionalEnv`
 - **`lib/`** — `language.ts` (deterministic AR/EN detection), `logger.ts` (KPI event log → `data/kpi_events.jsonl`, read by the dashboard), `retry.ts` (`withRetry` + `withFallback` resilience), `fixtures.ts` (fixture loader)
 - **`fixtures/`** — bilingual synthetic data: inbound WhatsApp/email messages, canned LLM responses, ERP inventory/consumption/POs/GRNs/trips, document index + audit calendar
@@ -27,7 +28,7 @@ Every adapter checks `MODE` (from `.env`) at call time: `mock` returns synthetic
 npm run demo:foundation
 ```
 
-Exercises all seven adapters plus language detection, KPI logging, and the resilience helpers in `MODE=mock`, and exits non-zero if any check fails.
+Exercises all eight adapters plus language detection, KPI logging, and the resilience helpers in `MODE=mock`, and exits non-zero if any check fails.
 
 ## What to connect for live
 
@@ -42,4 +43,5 @@ Search the codebase for `TODO(LIVE)` — each site names its exact `.env` keys:
 | store | `AIRTABLE_API_KEY`, `AIRTABLE_BASE_ID` | Airtable REST wired |
 | erp | `ERP_BASE_URL`, `ERP_API_KEY` | adjust endpoint paths to the client's ERP |
 | docs | `DOCS_BASE_URL`, `DOCS_API_KEY`, `AUDIT_CALENDAR_URL` | SharePoint/Drive index + compliance calendar feed |
+| recalls | `RECALL_FEED_URL`, `RECALL_FEED_API_KEY` | recall-notice source (SFDA portal / supplier feed) |
 | notifier | `MANAGER_WHATSAPP`, `MANAGER_EMAIL` | escalation targets |

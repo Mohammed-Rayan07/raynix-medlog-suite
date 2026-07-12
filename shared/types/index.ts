@@ -125,3 +125,19 @@ export interface ScheduledAudit {
   /** Audit date (YYYY-MM-DD). */
   scheduled_for: string;
 }
+
+// ─── Recall models (P8) ──────────────────────────────────────────────────────
+
+/** An inbound recall notice from the recall-notice source (SFDA/supplier). */
+export interface RecallNotice {
+  id: string;
+  product: string;
+  batch: string;
+  severity: 'critical' | 'routine';
+  /** Acknowledgement deadline (ISO timestamp; SFDA windows are 24–72h). */
+  deadline: string;
+  /** Handling instructions carried by the notice itself (bilingual content). */
+  instructions: { en: string; ar: string };
+  /** Outlets that received the affected batch, per the notice source. */
+  affected_outlet_ids: string[];
+}

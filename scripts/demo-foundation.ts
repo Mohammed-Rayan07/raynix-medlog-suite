@@ -6,6 +6,7 @@ import * as email from '../shared/adapters/email';
 import * as erp from '../shared/adapters/erp';
 import * as llm from '../shared/adapters/llm';
 import * as notifier from '../shared/adapters/notifier';
+import * as recalls from '../shared/adapters/recalls';
 import * as store from '../shared/adapters/store';
 import * as whatsapp from '../shared/adapters/whatsapp';
 import { detectLanguage } from '../shared/lib/language';
@@ -123,10 +124,15 @@ async function main(): Promise<void> {
   check('GRNs fixture loads and every GRN references a PO', grns.length === 3 && grns.every((g) => pos.some((p) => p.id === g.po_ref)));
   check('Trips fixture loads', trips.length === 3 && trips.some((t) => t.status === 'delayed'));
 
-  section('9. Docs read adapter (document repository + audit calendar, mock)');
-  const [documents, audits] = await Promise.all([docs.listDocuments(), docs.getScheduledAudits()]);
+  section('9. Docs + recalls read adapters (mock)');
+  const [documents, audits, recallNotices] = await Promise.all([
+    docs.listDocuments(),
+    docs.getScheduledAudits(),
+    recalls.getRecallNotices(),
+  ]);
   check('Document index fixture loads', documents.length === 9 && documents.every((d) => d.doc_type.length > 0 && d.location.length > 0));
   check('Audit calendar fixture loads', audits.length === 3 && audits.every((a) => /^\d{4}-\d{2}-\d{2}$/.test(a.scheduled_for)));
+  check('Recall notices fixture loads with bilingual instructions', recallNotices.length === 2 && recallNotices.every((r) => r.instructions.en.length > 0 && r.instructions.ar.length > 0));
 
   section('10. Resilience helpers (shared/lib/retry)');
   let attempts = 0;
