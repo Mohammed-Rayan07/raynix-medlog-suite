@@ -30,6 +30,7 @@ npm run demo:desk         # P1 — full Complaint & Delivery Desk loop + dashboa
 npm run demo:invoices     # P2 — invoice parse + 3-way match + exception queue
 npm run demo:reports      # P3 — scheduled daily + month-end reports
 npm run demo:checkin      # P4 — driver check-ins, delay flags, outlet notices
+npm run demo:stockout     # P5 — days-of-cover + tiered stock-out alerts
 npm run dashboard         # re-render the KPI dashboard (data/dashboard.html)
 npm run typecheck         # strict TypeScript check
 ```
