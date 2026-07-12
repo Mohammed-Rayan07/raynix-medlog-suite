@@ -1,6 +1,16 @@
 # Raynix Medical-Logistics AI Agent Suite
 
+![Demos](https://img.shields.io/badge/demos-9%2F9_green-brightgreen)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
+![Node](https://img.shields.io/badge/node-%E2%89%A520-339933)
+![Mode](https://img.shields.io/badge/MODE-mock_%7C_live-orange)
+![Bilingual](https://img.shields.io/badge/bilingual-AR%20%2B%20EN-8a2be2)
+
 A suite of 8 plug-and-play AI agents for a medical-logistics operation (warehousing and distribution of medical supplies to clinics, pharmacies, and sub-stores across Saudi Arabia). Bilingual (Arabic + English), SAR currency, healthcare-grade caution.
+
+![KPI dashboard rendered from the P1 demo in MODE=mock](docs/images/dashboard.png)
+
+*The KPI dashboard (`data/dashboard.html`) after `npm run demo:desk` — synthetic bilingual tickets, escalations, and response-time KPIs, all in `MODE=mock`.*
 
 **Full specification:** [docs/SPEC.md](docs/SPEC.md) — read it before writing any code.
 
