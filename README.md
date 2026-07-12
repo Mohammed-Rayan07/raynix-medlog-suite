@@ -34,6 +34,7 @@ npm run demo:stockout     # P5 — days-of-cover + tiered stock-out alerts
 npm run demo:livestatus   # P6 — live stock/delivery answers through the desk
 npm run demo:audit        # P7 — SFDA audit packs + gap lists
 npm run demo:recalls      # P8 — recall dispatch, ack tracking, deadline escalation
+npm run demo:all          # final sweep — every demo above, with a summary
 npm run dashboard         # re-render the KPI dashboard (data/dashboard.html)
 npm run typecheck         # strict TypeScript check
 ```
