@@ -1,0 +1,13 @@
+TAX INVOICE
+Gulf Medical Supplies Co.
+
+Invoice No: INV-7003
+Date: 12/07/2026
+Customer PO: PO-5523
+
+Line items:
+1. IV cannulation kit — SKU-IVK-01
+   Qty: 40  ·  Unit price: SAR 145.00  ·  Line total: SAR 5,800.00
+
+TOTAL DUE: SAR 5,800.00
+Delivery note: partial delivery, remainder to follow.

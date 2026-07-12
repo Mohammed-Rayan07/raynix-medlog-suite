@@ -6,5 +6,21 @@
       { "sku": "SKU-GZE-10", "qty": 100 }
     ],
     "received_at": "2026-07-10T09:00:00Z"
+  },
+  {
+    "id": "GRN-9002",
+    "po_ref": "PO-5521",
+    "received_items": [
+      { "sku": "SKU-GLV-M", "qty": 50 }
+    ],
+    "received_at": "2026-07-11T10:30:00Z"
+  },
+  {
+    "id": "GRN-9003",
+    "po_ref": "PO-5523",
+    "received_items": [
+      { "sku": "SKU-IVK-01", "qty": 30 }
+    ],
+    "received_at": "2026-07-11T14:00:00Z"
   }
 ]

@@ -17,5 +17,23 @@
     ],
     "total": 5650.0,
     "status": "partially_received"
+  },
+  {
+    "id": "PO-5523",
+    "supplier": "Gulf Medical Supplies Co.",
+    "line_items": [
+      { "sku": "SKU-IVK-01", "desc": "IV cannulation kit", "qty": 40, "unit_price": 145.0, "line_total": 5800.0 }
+    ],
+    "total": 5800.0,
+    "status": "partially_received"
+  },
+  {
+    "id": "PO-5524",
+    "supplier": "Al-Faisal Safety Equipment",
+    "line_items": [
+      { "sku": "SKU-MSK-N95", "desc": "N95 respirator mask (box of 20)", "qty": 60, "unit_price": 55.0, "line_total": 3300.0 }
+    ],
+    "total": 3300.0,
+    "status": "open"
   }
 ]

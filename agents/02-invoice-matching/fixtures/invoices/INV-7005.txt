@@ -1,0 +1,13 @@
+TAX INVOICE
+Desert Medical Trading — الصحراء الطبية للتجارة
+
+Invoice No: INV-7005
+Date: 12/07/2026
+PO Reference: PO-9999
+
+Items:
+1. Syringe 10ml luer-lock (box of 100) — SKU-SYR-10
+   Qty: 15  ·  Unit price: SAR 132.00  ·  Amount: SAR 1,980.00
+
+TOTAL: SAR 1,980.00
+Contact: accounts@desert-medical.example.sa

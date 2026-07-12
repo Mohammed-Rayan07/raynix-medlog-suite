@@ -5,7 +5,7 @@ import * as store from '../../shared/adapters/store';
 import * as notifier from '../../shared/adapters/notifier';
 import * as email from '../../shared/adapters/email';
 import * as whatsapp from '../../shared/adapters/whatsapp';
-import { logKpiEvent } from '../../shared/lib/logger';
+import { logKpi } from '../../shared/lib/kpi';
 import { withFallback } from '../../shared/lib/retry';
 import type { InboundMessage, Language, StoreRecord } from '../../shared/types/index';
 import { deskConfig, loadTemplates } from './config';
@@ -13,22 +13,7 @@ import type { ContactFields, EscalationFields, SeverityResult, TicketFields } fr
 
 const T = deskConfig.tables;
 
-export interface KpiInput {
-  ticket_id?: string;
-  value?: number;
-  meta?: Record<string, unknown>;
-}
-
-/** Log a KPI event to the JSONL log and mirror it into the KPI_Events table. */
-export async function logKpi(event_type: string, data: KpiInput = {}): Promise<void> {
-  const event = logKpiEvent(event_type, data);
-  await store.createRecord(T.kpiEvents, {
-    event_type,
-    ticket_id: data.ticket_id ?? null,
-    value: data.value ?? null,
-    timestamp: event.timestamp,
-  });
-}
+export { logKpi } from '../../shared/lib/kpi';
 
 /** Find the contact matching a message's phone/email, creating it if new. */
 export async function upsertContact(msg: InboundMessage, language: Language): Promise<StoreRecord> {

@@ -1,0 +1,14 @@
+TAX INVOICE
+Riyadh Pharma Trading — الرياض فارما للتجارة
+
+Invoice No: INV-7002
+Date: 11/07/2026
+PO Reference: PO-5522
+
+Items:
+1. Sterile gauze 10x10cm (box of 50) — SKU-GZE-10
+   Quantity: 100  ·  Unit: SAR 34.00  ·  Amount: SAR 3,400.00
+
+Subtotal: SAR 3,400.00
+TOTAL: SAR 3,400.00
+Note: price adjusted per July supplier list.

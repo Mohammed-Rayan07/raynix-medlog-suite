@@ -1,0 +1,16 @@
+TAX INVOICE — فاتورة ضريبية
+Gulf Medical Supplies Co. — شركة الخليج للمستلزمات الطبية
+CR 1010-XXXX-01 · VAT 3001234567800003
+
+Invoice No: INV-7001
+Date: 11/07/2026
+Customer PO Ref: PO-5521
+Bill to: Raynix Medical Logistics, Riyadh
+
+Line items:
+1. Surgical gloves size M (box of 100) — SKU-GLV-M
+   Qty: 50 boxes  ·  Unit price: SAR 85.00  ·  Line total: SAR 4,250.00
+
+Subtotal: SAR 4,250.00
+TOTAL DUE: SAR 4,250.00
+Payment terms: Net 30

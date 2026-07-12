@@ -1,0 +1,13 @@
+TAX INVOICE
+Al-Faisal Safety Equipment — الفيصل لمعدات السلامة
+
+Invoice No: INV-7004
+Date: 12/07/2026
+PO Ref: PO-5524
+
+Items:
+1. N95 respirator mask (box of 20) — SKU-MSK-N95
+   Qty: 60  ·  Unit price: SAR 55.00  ·  Total: SAR 3,300.00
+
+TOTAL: SAR 3,300.00
+Shipped: pending carrier pickup.

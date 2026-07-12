@@ -2,6 +2,7 @@
 // safe fallbacks: unparseable intent degrades to OTHER (routed to a human),
 // unavailable severity defaults to CRITICAL — healthcare-grade caution.
 import * as llm from '../../shared/adapters/llm';
+import { parseJsonBlock } from '../../shared/lib/json';
 import { detectLanguage } from '../../shared/lib/language';
 import { warn } from '../../shared/lib/logger';
 import { intentClassifierPrompt, severityClassifierPrompt } from '../../shared/prompts/complaint-desk';
@@ -62,12 +63,4 @@ export async function classifySeverity(ticket: TicketFields, outlet: string): Pr
       reason: 'Severity classifier unavailable — defaulting to critical so a human reviews it (healthcare-grade caution).',
     };
   }
-}
-
-/** Extract the first JSON object from an LLM reply (tolerates code fences). */
-export function parseJsonBlock(text: string): unknown {
-  const start = text.indexOf('{');
-  const end = text.lastIndexOf('}');
-  if (start === -1 || end <= start) throw new Error(`no JSON object in LLM reply: ${text.slice(0, 120)}`);
-  return JSON.parse(text.slice(start, end + 1));
 }

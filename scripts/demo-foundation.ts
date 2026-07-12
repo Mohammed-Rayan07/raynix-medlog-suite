@@ -118,8 +118,8 @@ async function main(): Promise<void> {
   ]);
   check('Inventory fixture loads', inventory.length === 6, `${inventory.length} SKUs`);
   check('Consumption covers every SKU', inventory.every((i) => consumption.some((c) => c.sku === i.sku)));
-  check('POs fixture loads', pos.length === 2 && pos.every((p) => p.line_items.length > 0));
-  check('GRNs fixture loads and references a PO', grns.length === 1 && pos.some((p) => p.id === grns[0]?.po_ref));
+  check('POs fixture loads', pos.length === 4 && pos.every((p) => p.line_items.length > 0));
+  check('GRNs fixture loads and every GRN references a PO', grns.length === 3 && grns.every((g) => pos.some((p) => p.id === g.po_ref)));
   check('Trips fixture loads', trips.length === 3 && trips.some((t) => t.status === 'delayed'));
 
   section('9. Resilience helpers (shared/lib/retry)');
