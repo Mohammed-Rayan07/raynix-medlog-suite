@@ -16,6 +16,9 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": ["shared/**/*", "agents/**/*", "dashboard/**/*", "scripts/**/*"],
+  // cockpit/server is the agent bridge: Node-side code that imports the real
+  // agents, so it is typechecked here with them. The cockpit's Next.js app has
+  // its own tsconfig (browser libs) under cockpit/.
+  "include": ["shared/**/*", "agents/**/*", "dashboard/**/*", "scripts/**/*", "cockpit/server/**/*"],
   "exclude": ["node_modules", "dist"]
 }

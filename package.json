@@ -18,7 +18,9 @@
     "demo:audit": "tsx agents/07-preaudit-prep/demo.ts",
     "demo:recalls": "tsx agents/08-recall-tracker/demo.ts",
     "demo:all": "tsx scripts/demo-all.ts",
-    "dashboard": "tsx dashboard/index.ts"
+    "dashboard": "tsx dashboard/index.ts",
+    "cockpit": "tsx scripts/cockpit.ts",
+    "cockpit:server": "tsx cockpit/server/index.ts"
   },
   "license": "UNLICENSED",
   "devDependencies": {

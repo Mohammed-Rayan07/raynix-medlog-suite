@@ -1,0 +1,50 @@
+// The agent bridge: a loopback JSON API in front of the REAL agents.
+//
+// Why a separate process instead of Next.js API routes: every agent and adapter
+// in this repo is CommonJS Node code that resolves fixtures, the mock store and
+// .env through __dirname. A bundler rewrites __dirname, so bundling them would
+// break fixture loading and silently point the store somewhere else. Here they
+// run under the same tsx runtime the demo scripts use — identical behaviour, no
+// drift. The Next app proxies /api/agent/* to this port.
+//
+// Run:  npm run cockpit:server     (or via npm run cockpit, which starts both)
+import * as http from 'node:http';
+import { MODE } from '../../shared/config/env';
+import { registerDeskMockLlm } from '../../agents/01-complaint-delivery-desk/index';
+import { registerInvoiceMockLlm } from '../../agents/02-invoice-matching/index';
+import { registerReportMockLlm } from '../../agents/03-report-builder/index';
+import { registerCheckinMockLlm } from '../../agents/04-driver-checkin/index';
+import { createRequestListener, type Route } from './http';
+import { commonRoutes } from './routes/common';
+
+const PORT = Number(process.env['BRIDGE_PORT'] ?? 4310);
+
+const routes: Route[] = [...commonRoutes];
+
+function main(): void {
+  // Hard safety rail: the cockpit is a synthetic-data demo. It refuses to drive
+  // the agents against live credentials, whatever .env says.
+  if (MODE !== 'mock') {
+    console.error(
+      `[bridge] Refusing to start: MODE=${MODE}. The cockpit only runs against synthetic data — set MODE=mock in .env.`
+    );
+    process.exit(1);
+  }
+
+  // Each agent's canned Claude outputs for its own fixtures, registered through
+  // the adapter's public registerMockResponses API — the same call every demo
+  // makes. P6 is deliberately NOT registered here: its plug-in registration is
+  // one-way, so its before/after story runs in a fresh child process.
+  registerDeskMockLlm();
+  registerInvoiceMockLlm();
+  registerReportMockLlm();
+  registerCheckinMockLlm();
+
+  const server = http.createServer(createRequestListener(routes));
+  server.listen(PORT, '127.0.0.1', () => {
+    console.log(`[bridge] Agent bridge listening on http://127.0.0.1:${PORT} (MODE=${MODE})`);
+    console.log(`[bridge] ${routes.length} routes mounted.`);
+  });
+}
+
+main();
