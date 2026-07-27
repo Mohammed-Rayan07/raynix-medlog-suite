@@ -48,7 +48,9 @@ async function main(): Promise<void> {
     await store.createRecord(T.contacts, contact);
   }
 
-  const now = new Date();
+  // Pinned to the fixture universe (inbound messages are dated 2026-07-12) so
+  // follow-up timing is deterministic whatever the real date is.
+  const now = new Date('2026-07-12T08:00:00Z');
 
   section('1. Full desk cycle on synthetic inbound (WhatsApp + email)');
   const report = await runDeskCycle(now);
