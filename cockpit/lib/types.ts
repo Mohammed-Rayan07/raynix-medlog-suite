@@ -65,6 +65,8 @@ export interface Preset {
   from?: string;
   name?: string;
   outlet?: string;
+  /** ISO timestamp the message claims to have arrived at (drives response-time KPIs). */
+  receivedAt?: string;
   llmFixture: boolean;
   /** Short note on what this preset demonstrates. */
   note?: { en: string; ar: string };

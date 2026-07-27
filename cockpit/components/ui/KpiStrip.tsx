@@ -72,7 +72,16 @@ export function KpiStrip({ items }: { items: Kpi[] }): ReactNode {
           <div className="truncate text-[11px] text-muted" title={item.label}>
             {item.label}
           </div>
-          <div className={clsx('num mt-1 text-2xl leading-none font-semibold', TONE_TEXT[item.tone ?? 'neutral'])}>
+          {/* dir="ltr": values carry Latin units ("5 min", "1 200 SAR") that
+              bidi would otherwise reorder in the Arabic layout. */}
+          <div
+            dir="ltr"
+            className={clsx(
+              'num mt-1 text-2xl leading-none font-semibold',
+              'text-start',
+              TONE_TEXT[item.tone ?? 'neutral']
+            )}
+          >
             <KpiValue value={item.value} {...(item.unit !== undefined ? { unit: item.unit } : {})} />
           </div>
           {item.sub !== undefined && <div className="mt-1 truncate text-[11px] text-muted">{item.sub}</div>}

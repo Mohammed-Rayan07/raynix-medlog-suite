@@ -53,6 +53,12 @@ export interface CaptureOptions {
    * both subjects and bodies may contain ": ".
    */
   subjectHints?: string[];
+  /**
+   * The simulated timestamp this run represents. Captured messages are stamped
+   * with it so a conversation reads on one timeline (the agents themselves are
+   * given the same instant as "now"); defaults to the real clock.
+   */
+  at?: string;
 }
 
 // ─── Serialization ───────────────────────────────────────────────────────────
@@ -100,7 +106,7 @@ export function splitEmailRest(rest: string, hints: string[] = []): { subject: s
   return { subject: '', body: rest };
 }
 
-function toOutbound(text: string, hints: string[]): OutboundMessage | null {
+function toOutbound(text: string, hints: string[], at: string): OutboundMessage | null {
   const wa = WHATSAPP_LINE.exec(text);
   if (wa) {
     const [, to, body] = wa;
@@ -109,7 +115,7 @@ function toOutbound(text: string, hints: string[]): OutboundMessage | null {
       channel: 'whatsapp',
       to: (to ?? '').trim(),
       body: body ?? '',
-      at: new Date().toISOString(),
+      at,
     };
   }
   const em = EMAIL_LINE.exec(text);
@@ -122,7 +128,7 @@ function toOutbound(text: string, hints: string[]): OutboundMessage | null {
       to: (to ?? '').trim(),
       ...(subject !== '' ? { subject } : {}),
       body,
-      at: new Date().toISOString(),
+      at,
     };
   }
   return null;
@@ -158,12 +164,13 @@ function tapConsole(
 export function capture<T>(fn: () => Promise<T>, options: CaptureOptions = {}): Promise<RunEnvelope<T>> {
   const hints = options.subjectHints ?? [];
   return serialize(async () => {
+    const stamp = options.at ?? new Date().toISOString();
     const eventsBefore = readKpiEvents().length;
     const outbound: OutboundMessage[] = [];
     const logs: LogLine[] = [];
 
     const restore = tapConsole((level, text) => {
-      const message = toOutbound(text, hints);
+      const message = toOutbound(text, hints, stamp);
       if (message) outbound.push(message);
       const tagged = TAGGED_LINE.exec(text);
       logs.push({

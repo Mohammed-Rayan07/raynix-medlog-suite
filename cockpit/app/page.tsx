@@ -7,9 +7,12 @@ import { useState, type ReactNode } from 'react';
 import { TabBar } from '../components/ui/TabBar';
 import { TopBar } from '../components/ui/TopBar';
 import { tabById, type TabId, type TabMeta } from '../lib/tabs';
+import { P1Desk } from '../tabs/P1Desk';
 import { Placeholder } from '../tabs/Placeholder';
 
-const TAB_VIEWS: Partial<Record<TabId, (props: { tab: TabMeta }) => ReactNode>> = {};
+const TAB_VIEWS: Partial<Record<TabId, (props: { tab: TabMeta }) => ReactNode>> = {
+  p1: P1Desk,
+};
 
 export default function CockpitPage(): ReactNode {
   const [active, setActive] = useState<TabId>('p1');

@@ -14,12 +14,15 @@ import { registerDeskMockLlm } from '../../agents/01-complaint-delivery-desk/ind
 import { registerInvoiceMockLlm } from '../../agents/02-invoice-matching/index';
 import { registerReportMockLlm } from '../../agents/03-report-builder/index';
 import { registerCheckinMockLlm } from '../../agents/04-driver-checkin/index';
+import * as llm from '../../shared/adapters/llm';
 import { createRequestListener, type Route } from './http';
+import { p1MockLlm } from './presets/p1';
 import { commonRoutes } from './routes/common';
+import { p1Routes } from './routes/p1';
 
 const PORT = Number(process.env['BRIDGE_PORT'] ?? 4310);
 
-const routes: Route[] = [...commonRoutes];
+const routes: Route[] = [...commonRoutes, ...p1Routes];
 
 function main(): void {
   // Hard safety rail: the cockpit is a synthetic-data demo. It refuses to drive
@@ -39,6 +42,10 @@ function main(): void {
   registerInvoiceMockLlm();
   registerReportMockLlm();
   registerCheckinMockLlm();
+
+  // The cockpit's own presets, registered through the same public API: canned
+  // model output for cockpit-local demo messages. Agent logic is untouched.
+  llm.registerMockResponses(p1MockLlm);
 
   const server = http.createServer(createRequestListener(routes));
   server.listen(PORT, '127.0.0.1', () => {

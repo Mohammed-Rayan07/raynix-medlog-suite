@@ -33,7 +33,7 @@ export function TopBar(): ReactNode {
             <h1 className="truncate text-sm font-semibold tracking-tight text-ink sm:text-[15px]">
               {t(lang, 'suiteTitle')}
             </h1>
-            <p className="truncate text-[11px] text-muted">
+            <p className="truncate text-start text-[11px] text-muted" dir="ltr">
               8 agents · {health?.mode === 'mock' ? 'MODE=mock' : `MODE=${health?.mode ?? '…'}`} ·{' '}
               {health === null ? '—' : `${health.kpiEvents} KPI events logged`}
             </p>
