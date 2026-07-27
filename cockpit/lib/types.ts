@@ -5,13 +5,25 @@
 // agents' data model.
 import type {
   Channel,
+  GoodsReceipt,
   InboundMessage,
   KpiEvent,
   Language,
+  LineItem,
+  PurchaseOrder,
   StoreRecord,
 } from '../../shared/types/index';
 
-export type { Channel, InboundMessage, KpiEvent, Language, StoreRecord };
+export type {
+  Channel,
+  GoodsReceipt,
+  InboundMessage,
+  KpiEvent,
+  Language,
+  LineItem,
+  PurchaseOrder,
+  StoreRecord,
+};
 
 export interface OutboundMessage {
   id: string;

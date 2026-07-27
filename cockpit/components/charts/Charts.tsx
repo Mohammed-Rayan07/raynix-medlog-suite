@@ -83,7 +83,9 @@ export function HBar({
           <Bar dataKey="value" radius={[0, 6, 6, 0]} barSize={14} isAnimationActive>
             {data.map((datum, index) => (
               <Cell
-                key={datum.label}
+                // Index-suffixed: two rows may legitimately carry the same label
+                // (e.g. two report runs on one date).
+                key={`${datum.label}-${index}`}
                 fill={CHART_COLORS[datum.tone ?? PALETTE[index % PALETTE.length] ?? 'accent']}
               />
             ))}
@@ -121,7 +123,9 @@ export function VBar({
           <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={38} isAnimationActive>
             {data.map((datum, index) => (
               <Cell
-                key={datum.label}
+                // Index-suffixed: two rows may legitimately carry the same label
+                // (e.g. two report runs on one date).
+                key={`${datum.label}-${index}`}
                 fill={CHART_COLORS[datum.tone ?? PALETTE[index % PALETTE.length] ?? 'accent']}
               />
             ))}
@@ -162,7 +166,9 @@ export function Donut({
           >
             {data.map((datum, index) => (
               <Cell
-                key={datum.label}
+                // Index-suffixed: two rows may legitimately carry the same label
+                // (e.g. two report runs on one date).
+                key={`${datum.label}-${index}`}
                 fill={CHART_COLORS[datum.tone ?? PALETTE[index % PALETTE.length] ?? 'accent']}
               />
             ))}
@@ -178,7 +184,10 @@ export function Donut({
       )}
       <div className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1">
         {data.map((datum, index) => (
-          <span key={datum.label} className="inline-flex items-center gap-1.5 text-[10px] text-muted">
+          <span
+            key={`${datum.label}-${index}`}
+            className="inline-flex items-center gap-1.5 text-[10px] text-muted"
+          >
             <span
               className="size-2 rounded-full"
               style={{

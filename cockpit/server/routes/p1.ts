@@ -16,6 +16,7 @@ import type { ContactFields } from '../../../agents/01-complaint-delivery-desk/t
 import { get, post, HttpError, type Route } from '../http';
 import { p1Presets } from '../presets/p1';
 import { capture } from '../runtime';
+import { clockFrom } from './common';
 
 const T = deskConfig.tables;
 
@@ -25,13 +26,6 @@ function subjectHints(inboundSubject?: string): string[] {
   if (inboundSubject !== undefined && inboundSubject !== '') hints.push(`Re: ${inboundSubject}`);
   else hints.push('Re: Your message');
   return hints;
-}
-
-function clockFrom(value: unknown): Date {
-  const iso = typeof value === 'string' && value !== '' ? value : new Date().toISOString();
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) throw new HttpError(400, `Invalid timestamp: ${String(value)}`);
-  return date;
 }
 
 let customSeq = 0;

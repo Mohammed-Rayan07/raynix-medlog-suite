@@ -16,12 +16,29 @@ export function RunMeta({ envelope }: { envelope: RunEnvelope<unknown> | null })
   return (
     <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
       <Chip tone="info">{t(lang, 'realCall')}</Chip>
+      {/* dir="ltr" on each measurement: the values carry Latin units, which the
+          Arabic layout would otherwise reorder mid-sentence. */}
       <span className="inline-flex items-center gap-1">
         <Timer className="size-3" />
-        <span className="num">{envelope.latencyMs} ms</span> {t(lang, 'agentLatency')}
+        <span className="num" dir="ltr">
+          {envelope.latencyMs} ms
+        </span>{' '}
+        {t(lang, 'agentLatency')}
       </span>
-      <span>· {envelope.kpiEvents.length} KPI events</span>
-      <span>· {envelope.outbound.length} messages sent</span>
+      <span>
+        ·{' '}
+        <span className="num" dir="ltr">
+          {envelope.kpiEvents.length}
+        </span>{' '}
+        {t(lang, 'kpiEventsLogged')}
+      </span>
+      <span>
+        ·{' '}
+        <span className="num" dir="ltr">
+          {envelope.outbound.length}
+        </span>{' '}
+        {t(lang, 'messagesSent')}
+      </span>
     </div>
   );
 }

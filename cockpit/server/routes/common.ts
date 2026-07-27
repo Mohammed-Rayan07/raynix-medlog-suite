@@ -18,6 +18,14 @@ export const DEFAULT_CLOCK = '2026-07-12T07:00:00Z';
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 const DATA_DIR = path.join(REPO_ROOT, 'data');
 
+/** The simulated instant a request asks the agents to run at ("now"). */
+export function clockFrom(value: unknown): Date {
+  const iso = typeof value === 'string' && value !== '' ? value : new Date().toISOString();
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) throw new HttpError(400, `Invalid timestamp: ${String(value)}`);
+  return date;
+}
+
 /** Read a generated artifact. Confined to data/ — the bridge never serves arbitrary files. */
 export function readArtifact(rawPath: string): { path: string; content: string } {
   const resolved = path.resolve(REPO_ROOT, rawPath);

@@ -29,6 +29,7 @@ export const copy = {
   // Actions
   send: { en: 'Send', ar: 'إرسال' },
   runCycle: { en: 'Run cycle', ar: 'تشغيل الدورة' },
+  preview: { en: 'Preview (no send)', ar: 'معاينة (بدون إرسال)' },
   reset: { en: 'Reset', ar: 'تصفير' },
   seed: { en: 'Seed data', ar: 'تهيئة البيانات' },
   running: { en: 'Working…', ar: 'قيد التنفيذ…' },
@@ -45,6 +46,8 @@ export const copy = {
   agentTrace: { en: 'Agent trace', ar: 'سجل الوكيل' },
   noEvents: { en: 'No events yet — run something.', ar: 'لا أحداث بعد — شغّل عملية.' },
   agentLatency: { en: 'agent latency', ar: 'زمن استجابة الوكيل' },
+  kpiEventsLogged: { en: 'KPI events', ar: 'حدث مؤشر' },
+  messagesSent: { en: 'messages sent', ar: 'رسالة مُرسلة' },
   realCall: { en: 'real agent call', ar: 'نداء حقيقي للوكيل' },
   analysing: { en: 'agent analysing…', ar: 'الوكيل يحلل…' },
   sent: { en: 'Sent', ar: 'تم الإرسال' },
@@ -61,6 +64,16 @@ export const copy = {
     en: 'MODE=mock has no canned model output for free text, so the agent falls back to its real human-handoff path instead of inventing an answer.',
     ar: 'لا توجد مخرجات نموذج جاهزة للنص الحر في وضع المحاكاة، فيتحول الوكيل لمساره الحقيقي بتحويل الحالة لموظف بشري بدلاً من اختلاق إجابة.',
   },
+  noWrite: { en: 'nothing written, nothing sent', ar: 'دون كتابة أو إرسال' },
+  noWriteTip: {
+    en: 'This action runs the agent’s own read path only — it creates no records, sends no messages and logs no KPI events, so you can replay it freely.',
+    ar: 'هذا الإجراء يشغّل مسار القراءة الخاص بالوكيل فقط — لا ينشئ سجلات ولا يرسل رسائل ولا يسجل مؤشرات، فيمكن تكراره بحرية.',
+  },
+  fallbackNarrative: { en: 'deterministic fallback', ar: 'نص بديل محدد' },
+  fallbackNarrativeTip: {
+    en: 'No canned narrative is registered for this section in MODE=mock, so the agent ships the report with its deterministic pointer to the table instead of inventing prose.',
+    ar: 'لا يوجد نص جاهز لهذا القسم في وضع المحاكاة، فيصدر الوكيل التقرير بإشارة محددة إلى الجدول بدلاً من اختلاق نص.',
+  },
 
   // Status vocabulary
   critical: { en: 'critical', ar: 'حرج' },
@@ -70,6 +83,8 @@ export const copy = {
   resolved: { en: 'resolved', ar: 'مُغلقة' },
   pending: { en: 'pending', ar: 'قيد الانتظار' },
   ok: { en: 'OK', ar: 'سليم' },
+  dueToday: { en: 'due today', ar: 'مستحق اليوم' },
+  notDue: { en: 'not due today', ar: 'غير مستحق اليوم' },
 
   bridgeDown: { en: 'Agent bridge unavailable', ar: 'جسر الوكلاء غير متاح' },
 } satisfies Record<string, Pair>;

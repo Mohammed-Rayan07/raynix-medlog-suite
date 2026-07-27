@@ -153,7 +153,7 @@ export function P1Desk({ tab }: { tab: TabMeta }): ReactNode {
 
     // 3. render exactly what the desk sent back, on the channel it used
     const { outcome } = envelope.result;
-    const label = actionLabel(lang, outcome.action);
+    const label = actionLabel(outcome.action);
     const toCustomer = envelope.outbound.filter((message) => message.to === from);
     const toOthers = envelope.outbound.filter((message) => message.to !== from);
 
@@ -559,7 +559,7 @@ export function P1Desk({ tab }: { tab: TabMeta }): ReactNode {
             >
               <div className="space-y-1.5">
                 {batch.map((outcome) => {
-                  const label = actionLabel(lang, outcome.action);
+                  const label = actionLabel(outcome.action);
                   return (
                     <div
                       key={outcome.messageId}

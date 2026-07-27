@@ -1,7 +1,6 @@
 // Bilingual labels for the outcomes the agents return, so a business reader can
 // see what happened without knowing the action codes.
 import type { Tone } from '../components/ui/primitives';
-import type { Language } from './types';
 
 export interface OutcomeLabel {
   text: { en: string; ar: string };
@@ -31,14 +30,36 @@ export const DESK_ACTIONS: Record<string, OutcomeLabel> = {
   failed: { text: { en: 'failed — kept for a human', ar: 'فشلت — محفوظة لموظف بشري' }, tone: 'crit' },
 };
 
-export function actionLabel(lang: Language, action: string): OutcomeLabel {
-  return (
-    DESK_ACTIONS[action] ?? {
-      text: { en: action, ar: action },
-      tone: 'neutral' as Tone,
-    }
-  );
+/** P2 match statuses (MatchComputation.status) in operator language. */
+export const MATCH_STATUS: Record<string, OutcomeLabel> = {
+  clean: { text: { en: 'clean — auto-cleared', ar: 'سليمة — اعتُمدت آلياً' }, tone: 'ok' },
+  price_var: { text: { en: 'price variance', ar: 'فرق في السعر' }, tone: 'warn' },
+  qty_var: { text: { en: 'quantity variance', ar: 'فرق في الكمية' }, tone: 'warn' },
+  missing_grn: { text: { en: 'billed before receipt', ar: 'فوترة قبل الاستلام' }, tone: 'crit' },
+  missing_po: { text: { en: 'PO not in the ERP', ar: 'أمر الشراء غير موجود' }, tone: 'crit' },
+  parse_failed: { text: { en: 'could not be read', ar: 'غير قابلة للقراءة' }, tone: 'crit' },
+};
+
+/** P3 run statuses (RunSummary.status / ReportRuns.status). */
+export const REPORT_STATUS: Record<string, OutcomeLabel> = {
+  sent: { text: { en: 'generated and sent', ar: 'أُنشئ وأُرسل' }, tone: 'ok' },
+  generated: { text: { en: 'generated, not delivered', ar: 'أُنشئ دون تسليم' }, tone: 'warn' },
+  failed: { text: { en: 'failed — schedule continued', ar: 'فشل — واستمر الجدول' }, tone: 'crit' },
+  skipped_duplicate: {
+    text: { en: 'already ran today — skipped', ar: 'شُغّل اليوم — تم تخطيه' },
+    tone: 'neutral',
+  },
+};
+
+function labelFrom(map: Record<string, OutcomeLabel>, key: string): OutcomeLabel {
+  return map[key] ?? { text: { en: key, ar: key }, tone: 'neutral' as Tone };
 }
+
+export const actionLabel = (action: string): OutcomeLabel => labelFrom(DESK_ACTIONS, action);
+
+export const matchLabel = (status: string): OutcomeLabel => labelFrom(MATCH_STATUS, status);
+
+export const reportStatusLabel = (status: string): OutcomeLabel => labelFrom(REPORT_STATUS, status);
 
 /** Ticket / alert / ack status vocabulary shared across tabs. */
 export const STATUS_TONE: Record<string, Tone> = {
