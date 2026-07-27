@@ -17,14 +17,24 @@ import { registerCheckinMockLlm } from '../../agents/04-driver-checkin/index';
 import * as llm from '../../shared/adapters/llm';
 import { createRequestListener, type Route } from './http';
 import { p1MockLlm } from './presets/p1';
+import { p4MockLlm } from './presets/p4';
 import { commonRoutes } from './routes/common';
 import { p1Routes } from './routes/p1';
 import { p2Routes } from './routes/p2';
 import { p3Routes } from './routes/p3';
+import { p4Routes } from './routes/p4';
+import { p5Routes } from './routes/p5';
 
 const PORT = Number(process.env['BRIDGE_PORT'] ?? 4310);
 
-const routes: Route[] = [...commonRoutes, ...p1Routes, ...p2Routes, ...p3Routes];
+const routes: Route[] = [
+  ...commonRoutes,
+  ...p1Routes,
+  ...p2Routes,
+  ...p3Routes,
+  ...p4Routes,
+  ...p5Routes,
+];
 
 function main(): void {
   // Hard safety rail: the cockpit is a synthetic-data demo. It refuses to drive
@@ -47,7 +57,7 @@ function main(): void {
 
   // The cockpit's own presets, registered through the same public API: canned
   // model output for cockpit-local demo messages. Agent logic is untouched.
-  llm.registerMockResponses(p1MockLlm);
+  llm.registerMockResponses({ ...p1MockLlm, ...p4MockLlm });
 
   const server = http.createServer(createRequestListener(routes));
   server.listen(PORT, '127.0.0.1', () => {

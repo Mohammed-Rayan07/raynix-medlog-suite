@@ -10,12 +10,16 @@ import { tabById, type TabId, type TabMeta } from '../lib/tabs';
 import { P1Desk } from '../tabs/P1Desk';
 import { P2Invoices } from '../tabs/P2Invoices';
 import { P3Reports } from '../tabs/P3Reports';
+import { P4Checkin } from '../tabs/P4Checkin';
+import { P5Stockout } from '../tabs/P5Stockout';
 import { Placeholder } from '../tabs/Placeholder';
 
 const TAB_VIEWS: Partial<Record<TabId, (props: { tab: TabMeta }) => ReactNode>> = {
   p1: P1Desk,
   p2: P2Invoices,
   p3: P3Reports,
+  p4: P4Checkin,
+  p5: P5Stockout,
 };
 
 export default function CockpitPage(): ReactNode {

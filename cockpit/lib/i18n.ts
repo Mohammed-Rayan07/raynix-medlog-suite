@@ -69,6 +69,11 @@ export const copy = {
     en: 'This action runs the agent’s own read path only — it creates no records, sends no messages and logs no KPI events, so you can replay it freely.',
     ar: 'هذا الإجراء يشغّل مسار القراءة الخاص بالوكيل فقط — لا ينشئ سجلات ولا يرسل رسائل ولا يسجل مؤشرات، فيمكن تكراره بحرية.',
   },
+  templateNotice: { en: 'bilingual template', ar: 'قالب ثنائي اللغة' },
+  templateNoticeTip: {
+    en: 'No canned notice is registered for this trip in MODE=mock, so the agent sends its bilingual template — and it checks the drafted text is in the outlet’s language before sending either way.',
+    ar: 'لا يوجد إشعار جاهز لهذه الرحلة في وضع المحاكاة، فيرسل الوكيل قالبه ثنائي اللغة — وهو يتحقق أصلاً من لغة النص قبل الإرسال في الحالتين.',
+  },
   fallbackNarrative: { en: 'deterministic fallback', ar: 'نص بديل محدد' },
   fallbackNarrativeTip: {
     en: 'No canned narrative is registered for this section in MODE=mock, so the agent ships the report with its deterministic pointer to the table instead of inventing prose.',
