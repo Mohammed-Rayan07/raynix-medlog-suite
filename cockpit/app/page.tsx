@@ -8,10 +8,14 @@ import { TabBar } from '../components/ui/TabBar';
 import { TopBar } from '../components/ui/TopBar';
 import { tabById, type TabId, type TabMeta } from '../lib/tabs';
 import { P1Desk } from '../tabs/P1Desk';
+import { P2Invoices } from '../tabs/P2Invoices';
+import { P3Reports } from '../tabs/P3Reports';
 import { Placeholder } from '../tabs/Placeholder';
 
 const TAB_VIEWS: Partial<Record<TabId, (props: { tab: TabMeta }) => ReactNode>> = {
   p1: P1Desk,
+  p2: P2Invoices,
+  p3: P3Reports,
 };
 
 export default function CockpitPage(): ReactNode {

@@ -19,10 +19,12 @@ import { createRequestListener, type Route } from './http';
 import { p1MockLlm } from './presets/p1';
 import { commonRoutes } from './routes/common';
 import { p1Routes } from './routes/p1';
+import { p2Routes } from './routes/p2';
+import { p3Routes } from './routes/p3';
 
 const PORT = Number(process.env['BRIDGE_PORT'] ?? 4310);
 
-const routes: Route[] = [...commonRoutes, ...p1Routes];
+const routes: Route[] = [...commonRoutes, ...p1Routes, ...p2Routes, ...p3Routes];
 
 function main(): void {
   // Hard safety rail: the cockpit is a synthetic-data demo. It refuses to drive
