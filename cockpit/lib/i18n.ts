@@ -69,6 +69,10 @@ export const copy = {
     en: 'This action runs the agent’s own read path only — it creates no records, sends no messages and logs no KPI events, so you can replay it freely.',
     ar: 'هذا الإجراء يشغّل مسار القراءة الخاص بالوكيل فقط — لا ينشئ سجلات ولا يرسل رسائل ولا يسجل مؤشرات، فيمكن تكراره بحرية.',
   },
+  toolProcessTip: {
+    en: 'Plugging P6 into the desk is one-way — there is no unregister. So "desk alone" runs in the bridge process, which never registers it, and "plug-in on" runs in a fresh process that does. Both are the real desk.',
+    ar: 'إضافة P6 إلى المكتب طريق باتجاه واحد — لا يمكن إلغاؤها. لذا يعمل «المكتب وحده» في عملية الجسر التي لا تُفعّلها أبداً، ويعمل «الأداة مفعّلة» في عملية جديدة تُفعّلها. كلاهما المكتب الحقيقي.',
+  },
   templateNotice: { en: 'bilingual template', ar: 'قالب ثنائي اللغة' },
   templateNoticeTip: {
     en: 'No canned notice is registered for this trip in MODE=mock, so the agent sends its bilingual template — and it checks the drafted text is in the outlet’s language before sending either way.',

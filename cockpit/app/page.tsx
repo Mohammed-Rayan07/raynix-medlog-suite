@@ -12,6 +12,8 @@ import { P2Invoices } from '../tabs/P2Invoices';
 import { P3Reports } from '../tabs/P3Reports';
 import { P4Checkin } from '../tabs/P4Checkin';
 import { P5Stockout } from '../tabs/P5Stockout';
+import { P6LiveStatus } from '../tabs/P6LiveStatus';
+import { P7PreAudit } from '../tabs/P7PreAudit';
 import { Placeholder } from '../tabs/Placeholder';
 
 const TAB_VIEWS: Partial<Record<TabId, (props: { tab: TabMeta }) => ReactNode>> = {
@@ -20,6 +22,8 @@ const TAB_VIEWS: Partial<Record<TabId, (props: { tab: TabMeta }) => ReactNode>> 
   p3: P3Reports,
   p4: P4Checkin,
   p5: P5Stockout,
+  p6: P6LiveStatus,
+  p7: P7PreAudit,
 };
 
 export default function CockpitPage(): ReactNode {

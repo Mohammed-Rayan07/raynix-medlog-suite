@@ -14,6 +14,7 @@ import { registerDeskMockLlm } from '../../agents/01-complaint-delivery-desk/ind
 import { registerInvoiceMockLlm } from '../../agents/02-invoice-matching/index';
 import { registerReportMockLlm } from '../../agents/03-report-builder/index';
 import { registerCheckinMockLlm } from '../../agents/04-driver-checkin/index';
+import { loadAgentFixture as loadLiveStatusFixture } from '../../agents/06-live-status/config';
 import * as llm from '../../shared/adapters/llm';
 import { createRequestListener, type Route } from './http';
 import { p1MockLlm } from './presets/p1';
@@ -24,6 +25,8 @@ import { p2Routes } from './routes/p2';
 import { p3Routes } from './routes/p3';
 import { p4Routes } from './routes/p4';
 import { p5Routes } from './routes/p5';
+import { p6Routes } from './routes/p6';
+import { p7Routes } from './routes/p7';
 
 const PORT = Number(process.env['BRIDGE_PORT'] ?? 4310);
 
@@ -34,6 +37,8 @@ const routes: Route[] = [
   ...p3Routes,
   ...p4Routes,
   ...p5Routes,
+  ...p6Routes,
+  ...p7Routes,
 ];
 
 function main(): void {
@@ -54,6 +59,13 @@ function main(): void {
   registerInvoiceMockLlm();
   registerReportMockLlm();
   registerCheckinMockLlm();
+
+  // P6's canned model output is registered here, but its status TOOL is not:
+  // registerStatusTool() is one-way, so this process stays the honest "before"
+  // (a desk with no live data source) and every "after" call runs in a fresh
+  // child process. Registering the model output separately is exactly what the
+  // P6 demo does, so both halves of the comparison get the same Claude output.
+  llm.registerMockResponses(loadLiveStatusFixture<Record<string, string>>('llm_responses.json'));
 
   // The cockpit's own presets, registered through the same public API: canned
   // model output for cockpit-local demo messages. Agent logic is untouched.
