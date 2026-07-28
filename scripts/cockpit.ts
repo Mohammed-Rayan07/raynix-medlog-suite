@@ -11,6 +11,7 @@ import * as path from 'node:path';
 const REPO_ROOT = path.resolve(__dirname, '..');
 const COCKPIT_DIR = path.join(REPO_ROOT, 'cockpit');
 const TSX_CLI = path.join(REPO_ROOT, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+const NEXT_CLI = path.join(COCKPIT_DIR, 'node_modules', 'next', 'dist', 'bin', 'next');
 
 const BRIDGE_PORT = process.env['BRIDGE_PORT'] ?? '4310';
 const UI_PORT = process.env['COCKPIT_PORT'] ?? '3210';
@@ -33,12 +34,13 @@ function ensureCockpitDeps(): boolean {
   return true;
 }
 
-function start(name: string, command: string, args: string[], cwd: string): ChildProcess {
-  const child = spawn(command, args, {
+function start(name: string, args: string[], cwd: string): ChildProcess {
+  // Everything is started through this Node binary (never a shell): the bridge
+  // via the tsx CLI, the UI via Next's own CLI entry point.
+  const child = spawn(process.execPath, args, {
     cwd,
     stdio: 'inherit',
     env: { ...process.env, BRIDGE_PORT, COCKPIT_PORT: UI_PORT },
-    shell: process.platform === 'win32' && command === 'npm',
   });
   child.on('exit', (code) => {
     if (shuttingDown) return;
@@ -70,8 +72,8 @@ function main(): void {
   console.log('  demo scripts, so avoid running `npm run demo:*` at the same time.');
   console.log('');
 
-  start('agent bridge', process.execPath, [TSX_CLI, path.join('cockpit', 'server', 'index.ts')], REPO_ROOT);
-  start('cockpit UI', 'npm', ['run', 'dev'], COCKPIT_DIR);
+  start('agent bridge', [TSX_CLI, path.join('cockpit', 'server', 'index.ts')], REPO_ROOT);
+  start('cockpit UI', [NEXT_CLI, 'dev', '-p', UI_PORT], COCKPIT_DIR);
 
   for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     process.on(signal, () => shutdown(0));

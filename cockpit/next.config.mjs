@@ -12,6 +12,9 @@ const nextConfig = {
   // Two lockfiles live in this repo (root suite + cockpit UI); name the root
   // explicitly so Turbopack does not have to guess.
   turbopack: { root: import.meta.dirname },
+  // The cockpit is a demo surface — keep the dev-tools badge out of the corner
+  // (and out of screenshots). Compilation errors still show in the terminal.
+  devIndicators: false,
   async rewrites() {
     return [
       {
