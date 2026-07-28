@@ -27,6 +27,7 @@ import { p4Routes } from './routes/p4';
 import { p5Routes } from './routes/p5';
 import { p6Routes } from './routes/p6';
 import { p7Routes } from './routes/p7';
+import { p8Routes } from './routes/p8';
 
 const PORT = Number(process.env['BRIDGE_PORT'] ?? 4310);
 
@@ -39,6 +40,7 @@ const routes: Route[] = [
   ...p5Routes,
   ...p6Routes,
   ...p7Routes,
+  ...p8Routes,
 ];
 
 function main(): void {
