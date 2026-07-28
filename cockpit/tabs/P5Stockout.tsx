@@ -46,11 +46,20 @@ interface ConsumptionRate {
   updated_at: string;
 }
 
+interface ConsumptionScenario {
+  id: string;
+  sku: string;
+  avgDailyUse: number;
+  label: { en: string; ar: string };
+  note: { en: string; ar: string };
+}
+
 interface Board {
   inventory: { sku: string; desc: string; on_hand: number; reorder_point: number; is_critical: boolean }[];
   consumption: ConsumptionRate[];
   assessed: AssessedItem[];
   alerts: StoreRecord[];
+  scenarios: ConsumptionScenario[];
   config: {
     thresholds: {
       redDays: number;
@@ -100,6 +109,7 @@ export function P5Stockout({ tab }: { tab: TabMeta }): ReactNode {
 
   const [sku, setSku] = useState('SKU-ALC-70');
   const [rate, setRate] = useState('120');
+  const [scenarioId, setScenarioId] = useState<string | null>('swab-spike');
 
   const loadBoard = useCallback(async () => {
     setBoard(await api.get<Board>(`/p5/board?now=${encodeURIComponent(clock)}`));
@@ -401,6 +411,40 @@ export function P5Stockout({ tab }: { tab: TabMeta }): ReactNode {
             }
           >
             <div className="space-y-3">
+              <div>
+                <SectionLabel>{lang === 'en' ? 'Scenario' : 'السيناريو'}</SectionLabel>
+                <div className="flex flex-wrap gap-1.5">
+                  {(board?.scenarios ?? []).map((scenario) => {
+                    const active = scenario.id === scenarioId;
+                    return (
+                      <button
+                        key={scenario.id}
+                        type="button"
+                        onClick={() => {
+                          setScenarioId(scenario.id);
+                          setSku(scenario.sku);
+                          setRate(String(scenario.avgDailyUse));
+                          setWhatIf(null);
+                        }}
+                        className={clsx(
+                          'rounded-xl border px-2.5 py-1.5 text-[11px] transition-all duration-150',
+                          active
+                            ? 'border-accent/50 bg-accent/12 text-accent'
+                            : 'border-line bg-white/[0.02] text-ink-dim hover:border-accent/30 hover:text-ink'
+                        )}
+                      >
+                        {scenario.label[lang]}
+                      </button>
+                    );
+                  })}
+                </div>
+                {scenarioId !== null && (
+                  <p className="mt-2 text-[11px] leading-relaxed text-muted" dir="auto">
+                    {board?.scenarios.find((item) => item.id === scenarioId)?.note[lang]}
+                  </p>
+                )}
+              </div>
+
               <div className="flex flex-wrap items-end gap-2">
                 <label className="flex-1">
                   <span className="mb-1 block text-[10px] tracking-wide text-muted uppercase">SKU</span>
@@ -410,6 +454,7 @@ export function P5Stockout({ tab }: { tab: TabMeta }): ReactNode {
                       setSku(event.target.value);
                       const next = board?.consumption.find((item) => item.sku === event.target.value);
                       if (next !== undefined) setRate(String(next.avg_daily_use));
+                      setScenarioId(null);
                       setWhatIf(null);
                     }}
                     className="w-full cursor-pointer rounded-xl border border-line bg-white/[0.03] px-2.5 py-2 text-[11px] text-ink-dim outline-none"
@@ -428,7 +473,10 @@ export function P5Stockout({ tab }: { tab: TabMeta }): ReactNode {
                   </span>
                   <input
                     value={rate}
-                    onChange={(event) => setRate(event.target.value)}
+                    onChange={(event) => {
+                      setRate(event.target.value);
+                      setScenarioId(null);
+                    }}
                     inputMode="decimal"
                     dir="ltr"
                     className="num w-full rounded-xl border border-line bg-white/[0.03] px-2.5 py-2 text-[13px] text-ink outline-none focus:border-accent/45"

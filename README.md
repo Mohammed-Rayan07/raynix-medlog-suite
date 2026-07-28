@@ -111,7 +111,7 @@ The split is deliberate: the agents resolve fixtures, the mock store and `.env` 
 - The bridge refuses to start unless `MODE=mock`. There are no real keys and no outbound network calls anywhere in it.
 - `npm run cockpit:server` starts the bridge alone (useful when the UI is already running).
 
-See [cockpit/README.md](cockpit/README.md) for the architecture, the capture envelope, and how to add a tab.
+See [cockpit/README.md](cockpit/README.md) for the architecture, the capture envelope, and how to add a tab, and [docs/COCKPIT-PRESETS.txt](docs/COCKPIT-PRESETS.txt) for every preset message, what it demonstrates, and how to add your own.
 
 ## Structure
 

@@ -14,6 +14,31 @@ import type { PresetWire } from './types';
 
 /** Canned model output for the cockpit-local presets (mock mode only). */
 export const p1MockLlm: Record<string, string> = {
+  'intent:ck-wa-103': '{"intent":"COMPLAINT","category":"other","language":"ar"}',
+  'severity:ck-wa-103':
+    '{"severity":"routine","reason":"Short remaining shelf life on a delivered consumable; stock is usable and no patient impact is stated."}',
+  'respond:ck-wa-103':
+    'شكراً لإبلاغنا. تم فتح تذكرة بخصوص تواريخ الصلاحية القصيرة في شحنتكم الأخيرة، وسيراجع فريق الجودة أرقام التشغيلات مع المستودع ويؤكد لكم خلال يوم العمل إمكانية الاستبدال بكمية ذات صلاحية أطول.',
+
+  'intent:ck-wa-104': '{"intent":"COMPLAINT","category":"wrong_item","language":"en"}',
+  'severity:ck-wa-104':
+    '{"severity":"critical","reason":"Sterile IV sets arrived with damaged packaging — sterility cannot be assured, so patient safety is at risk."}',
+  'respond:ck-wa-104':
+    'Thank you for flagging this immediately, and we are sorry. A ticket has been raised for the IV administration sets that arrived with torn outer packaging on this delivery. Please quarantine the affected cartons and do not use them; our operations lead has been notified and will confirm the replacement and collection today.',
+
+  'intent:ck-em-105': '{"intent":"FAQ_STATUS","category":"","language":"en"}',
+  'respond:ck-em-105':
+    'Thank you for asking. To raise an urgent case, mark the message URGENT and include the affected order or invoice number — critical cases such as patient impact, safety or cold-chain issues are escalated to a human manager immediately, and you will get an acknowledgement while the escalation is in progress.',
+
+  'intent:ck-wa-106': '{"intent":"FAQ_STATUS","category":"","language":"en"}',
+  // The KB has nothing on frozen storage. The responder is instructed to answer
+  // only from the snippets it is given, so the honest output is to say what is
+  // not covered and hand the specifics to a human — not to invent a policy.
+  'respond:ck-wa-106':
+    'Thank you for asking. Our published service information covers order status, delivery windows, replacements and shortages — it does not cover frozen storage at minus 70 degrees, so we cannot confirm that capability here. Your question has been passed to our operations team, who will come back to you with a definite answer on ultra-cold storage and the conditions we can commit to.',
+
+  'intent:ck-wa-107': '{"intent":"OTHER","category":"","language":"ar"}',
+
   'intent:ck-wa-101': '{"intent":"COMPLAINT","category":"other","language":"ar"}',
   'severity:ck-wa-101':
     '{"severity":"critical","reason":"Cold-chain breach reported on a temperature-sensitive shipment — product safety and patient impact at risk."}',
@@ -152,6 +177,82 @@ export const p1Presets: PresetWire[] = [
     },
   },
   {
+    id: 'ck-wa-103',
+    label: { en: 'AR · short shelf life', ar: 'عربي · صلاحية قصيرة' },
+    language: 'ar',
+    channel: 'whatsapp',
+    from: '+966500555666',
+    name: 'مستوصف الشفاء — الدمام',
+    body: 'استلمنا الشحنة اليوم بس تاريخ الصلاحية بعد شهرين بس. عادة تكون سنة على الأقل، نحتاج بديل بصلاحية أطول.',
+    receivedAt: '2026-07-12T06:20:00Z',
+    llmFixture: true,
+    note: {
+      en: 'A quality complaint with no immediate patient impact: ticket opened, answered in Arabic, graded routine — not everything is an emergency.',
+      ar: 'شكوى جودة دون تأثير مباشر على المرضى: تُفتح تذكرة ويكون الرد بالعربية بتصنيف اعتيادي — ليس كل شيء طارئاً.',
+    },
+  },
+  {
+    id: 'ck-wa-104',
+    label: { en: 'EN · damaged sterile packs', ar: 'إنجليزي · عبوات معقمة تالفة' },
+    language: 'en',
+    channel: 'whatsapp',
+    from: '+966500777888',
+    name: 'City Care Clinic — Khobar',
+    body: 'Two cartons of IV administration sets arrived with the outer packaging torn open. We cannot confirm sterility and we have infusions scheduled this afternoon.',
+    receivedAt: '2026-07-12T06:40:00Z',
+    llmFixture: true,
+    note: {
+      en: 'Critical over WhatsApp, in English: sterility cannot be assured, so the desk escalates to a human manager rather than promising a fix.',
+      ar: 'حالة حرجة عبر واتساب بالإنجليزية: لا يمكن ضمان التعقيم، فيُصعّد المكتب لمدير بشري بدلاً من الوعد بحل.',
+    },
+  },
+  {
+    id: 'ck-em-105',
+    label: { en: 'EN email · how to escalate?', ar: 'بريد إنجليزي · كيف نصعّد؟' },
+    language: 'en',
+    channel: 'email',
+    from: 'orders@sunrise-pharmacy.example.sa',
+    name: 'Sunrise Pharmacy Orders',
+    subject: 'How do we flag an urgent case?',
+    body: 'Hello, what is the correct way to raise an urgent issue with your desk so it reaches a person quickly? We want to brief our night staff.',
+    receivedAt: '2026-07-12T05:50:00Z',
+    llmFixture: true,
+    note: {
+      en: 'A policy question that the knowledge base covers: answered from the KB with no ticket at all.',
+      ar: 'سؤال عن السياسات تغطيه قاعدة المعرفة: يُجاب منها دون فتح أي تذكرة.',
+    },
+  },
+  {
+    id: 'ck-wa-106',
+    label: { en: 'EN · not in the KB', ar: 'إنجليزي · غير مغطى بالمعرفة' },
+    language: 'en',
+    channel: 'whatsapp',
+    from: '+966500333444',
+    name: 'Sunrise Pharmacy — Jeddah',
+    body: 'Can you keep frozen vaccines at minus 70 degrees in your warehouse for us until December?',
+    receivedAt: '2026-07-12T06:05:00Z',
+    llmFixture: true,
+    note: {
+      en: 'A question the knowledge base has no article for. The retrieval is loose, so it still hands the responder the nearest articles — and the reply says plainly what is not covered and passes the specifics to a human instead of inventing a cold-storage policy.',
+      ar: 'سؤال لا تغطيه قاعدة المعرفة. الاسترجاع متساهل فيمرر أقرب المقالات للمجيب — ويقول الرد بوضوح ما هو غير مغطى ويحوّل التفاصيل لموظف بشري بدلاً من اختراع سياسة تخزين مجمّد.',
+    },
+  },
+  {
+    id: 'ck-wa-107',
+    label: { en: 'AR · thank-you note', ar: 'عربي · رسالة شكر' },
+    language: 'ar',
+    channel: 'whatsapp',
+    from: '+966500111222',
+    name: 'Al-Noor Clinic — Riyadh',
+    body: 'شكراً جزيلاً للمندوب، وصل قبل الموعد والتعامل كان ممتاز. الله يعطيكم العافية.',
+    receivedAt: '2026-07-12T06:15:00Z',
+    llmFixture: true,
+    note: {
+      en: 'Neither a complaint nor a question. The desk classifies it as OTHER and still opens a tracked ticket so a human sees it — nothing is silently dropped.',
+      ar: 'ليست شكوى ولا سؤالاً. يصنّفها المكتب كـ«أخرى» ويفتح تذكرة متابَعة ليراها موظف — لا شيء يُهمل بصمت.',
+    },
+  },
+  {
     id: 'ck-wa-199',
     label: { en: 'EN · ambiguous 👍', ar: 'غير واضح 👍' },
     language: 'en',
@@ -163,6 +264,21 @@ export const p1Presets: PresetWire[] = [
     note: {
       en: 'Nothing to classify. The desk never guesses: it sends a safe acknowledgement and opens a ticket for a human.',
       ar: 'لا شيء يمكن تصنيفه. لا يخمّن المكتب أبداً: يرسل إشعاراً آمناً ويفتح تذكرة لموظف بشري.',
+    },
+  },
+  {
+    id: 'ck-wa-198',
+    label: { en: 'AR · one-word “when?”', ar: 'عربي · «متى؟» فقط' },
+    language: 'ar',
+    channel: 'whatsapp',
+    from: '+966500555666',
+    name: 'مستوصف الشفاء — الدمام',
+    body: 'متى؟',
+    receivedAt: '2026-07-12T06:50:00Z',
+    llmFixture: false,
+    note: {
+      en: 'The same cautious path, in Arabic: with nothing to classify the desk acknowledges in the customer’s language and hands the message to a human.',
+      ar: 'المسار الاحترازي نفسه بالعربية: لا شيء يمكن تصنيفه، فيرد المكتب بلغة العميل ويحوّل الرسالة لموظف بشري.',
     },
   },
 ];

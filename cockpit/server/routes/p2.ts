@@ -16,7 +16,7 @@ import { matchInvoice } from '../../../agents/02-invoice-matching/match';
 import { parseInvoice } from '../../../agents/02-invoice-matching/parse';
 import type { InvoiceDoc, MatchComputation, ParsedInvoice } from '../../../agents/02-invoice-matching/types';
 import { get, post, HttpError, type Route } from '../http';
-import { p2DocNotes } from '../presets/p2';
+import { p2CockpitDocs, p2DocNotes } from '../presets/p2';
 import { capture } from '../runtime';
 
 const T = invoiceConfig.tables;
@@ -45,16 +45,37 @@ interface InspectResult {
 
 let pastedSeq = 0;
 
+/**
+ * Everything the inspector can open: the agent's own document folder (which is
+ * also what the batch run ingests) plus the cockpit's extra documents, marked
+ * so the UI can say they are inspector-only.
+ */
+async function inspectableDocs(): Promise<InvoiceDoc[]> {
+  return [...(await ingestInvoiceDocs()), ...p2CockpitDocs.map(({ id, text, doc_url }) => ({ id, text, doc_url }))];
+}
+
 export const p2Routes: Route[] = [
   get('/p2/board', async () => {
     const docs = await ingestInvoiceDocs();
     const canned = new Set(cannedParserDocIds());
     return {
-      docs: docs.map((doc) => ({
-        ...doc,
-        llmFixture: canned.has(doc.id),
-        ...(p2DocNotes[doc.id] !== undefined ? { annotation: p2DocNotes[doc.id] } : {}),
-      })),
+      docs: [
+        ...docs.map((doc) => ({
+          ...doc,
+          llmFixture: canned.has(doc.id),
+          inBatch: true,
+          ...(p2DocNotes[doc.id] !== undefined ? { annotation: p2DocNotes[doc.id] } : {}),
+        })),
+        ...p2CockpitDocs.map((doc) => ({
+          id: doc.id,
+          text: doc.text,
+          doc_url: doc.doc_url,
+          llmFixture: true,
+          // Not in the agent's folder, so the batch run never sees it.
+          inBatch: false,
+          annotation: doc.annotation,
+        })),
+      ],
       pos: await erp.getPurchaseOrders(),
       grns: await erp.getGoodsReceipts(),
       invoices: await store.listRecords(T.invoices),
@@ -80,7 +101,7 @@ export const p2Routes: Route[] = [
    */
   post('/p2/inspect', async (ctx) => {
     const input = await ctx.body<{ docId?: string; text?: string }>();
-    const docs = await ingestInvoiceDocs();
+    const docs = await inspectableDocs();
     const fixture = docs.find((doc) => doc.id === input.docId) ?? null;
     const text = (input.text ?? fixture?.text ?? '').trim();
     if (text === '') throw new HttpError(400, 'Document text is required.');

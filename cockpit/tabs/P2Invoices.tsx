@@ -54,6 +54,8 @@ import type {
 interface DocWire extends InvoiceDoc {
   /** Has canned parser output in MODE=mock (read from the agent's fixture). */
   llmFixture: boolean;
+  /** False for cockpit-local documents: the inspector can open them, the batch never sees them. */
+  inBatch: boolean;
   annotation?: { label: { en: string; ar: string }; note: { en: string; ar: string } };
 }
 
@@ -177,18 +179,19 @@ export function P2Invoices({ tab }: { tab: TabMeta }): ReactNode {
 
   // ── Derived views (all from the agent's own records) ────────────────────────
   const docs = board?.docs ?? [];
+  const batchDocs = docs.filter((doc) => doc.inBatch);
   const results = board?.matchResults ?? [];
   const exceptions = board?.exceptions ?? [];
   const currency = board?.config.currency ?? 'SAR';
 
   const cleared = results.filter((record) => matchFields(record).match_status === 'clean');
   const atRisk = results.reduce((sum, record) => sum + matchFields(record).variance, 0);
-  const ranTwice = results.length > docs.length;
+  const ranTwice = results.length > batchDocs.length;
 
   const kpis: Kpi[] = [
     {
       label: lang === 'en' ? 'Documents in folder' : 'مستندات في المجلد',
-      value: docs.length,
+      value: batchDocs.length,
       sub: lang === 'en' ? 'ingested each run' : 'تُقرأ في كل تشغيل',
     },
     { label: lang === 'en' ? 'Parsed invoices' : 'فواتير مُحلّلة', value: board?.invoices.length ?? 0 },
@@ -329,8 +332,8 @@ export function P2Invoices({ tab }: { tab: TabMeta }): ReactNode {
             <Button size="sm" onClick={() => void runBatch()} busy={busy}>
               <PlayCircle className="size-3.5" />
               {lang === 'en'
-                ? `Run full batch (${docs.length} documents)`
-                : `تشغيل الدفعة الكاملة (${docs.length} مستندات)`}
+                ? `Run full batch (${batchDocs.length} documents)`
+                : `تشغيل الدفعة الكاملة (${batchDocs.length} مستندات)`}
             </Button>
           </>
         }
@@ -394,6 +397,18 @@ export function P2Invoices({ tab }: { tab: TabMeta }): ReactNode {
                       </span>
                       {doc.annotation !== undefined && (
                         <span dir="auto">{doc.annotation.label[lang]}</span>
+                      )}
+                      {!doc.inBatch && (
+                        <span
+                          className="rounded bg-white/8 px-1 py-px text-[9px] text-muted"
+                          title={
+                            lang === 'en'
+                              ? 'Cockpit document — the inspector can open it, the batch folder does not contain it.'
+                              : 'مستند خاص بالقمرة — يفتحه الفاحص، ولا يوجد في مجلد الدفعة.'
+                          }
+                        >
+                          {lang === 'en' ? 'inspector' : 'فحص'}
+                        </span>
                       )}
                     </button>
                   );

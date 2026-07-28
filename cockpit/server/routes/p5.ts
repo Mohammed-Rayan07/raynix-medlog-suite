@@ -8,6 +8,7 @@ import { computeAssessment } from '../../../agents/05-stockout-warning/assess';
 import { stockoutConfig } from '../../../agents/05-stockout-warning/config';
 import { runStockCheck } from '../../../agents/05-stockout-warning/index';
 import { get, post, HttpError, type Route } from '../http';
+import { p5Scenarios } from '../presets/p5';
 import { capture } from '../runtime';
 import { clockFrom } from './common';
 
@@ -39,6 +40,7 @@ export const p5Routes: Route[] = [
       // scheduled run uses, called here without raising anything.
       assessed: computeAssessment(inventory, consumption, now),
       alerts: await store.listRecords(T.alerts),
+      scenarios: p5Scenarios,
       config: {
         thresholds: stockoutConfig.thresholds,
         procurement: stockoutConfig.procurement,

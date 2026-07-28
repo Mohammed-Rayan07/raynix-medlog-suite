@@ -18,7 +18,9 @@ import { loadAgentFixture as loadLiveStatusFixture } from '../../agents/06-live-
 import * as llm from '../../shared/adapters/llm';
 import { createRequestListener, type Route } from './http';
 import { p1MockLlm } from './presets/p1';
+import { p2MockLlm } from './presets/p2';
 import { p4MockLlm } from './presets/p4';
+import { p6MockLlm } from './presets/p6';
 import { commonRoutes } from './routes/common';
 import { p1Routes } from './routes/p1';
 import { p2Routes } from './routes/p2';
@@ -71,7 +73,7 @@ function main(): void {
 
   // The cockpit's own presets, registered through the same public API: canned
   // model output for cockpit-local demo messages. Agent logic is untouched.
-  llm.registerMockResponses({ ...p1MockLlm, ...p4MockLlm });
+  llm.registerMockResponses({ ...p1MockLlm, ...p2MockLlm, ...p4MockLlm, ...p6MockLlm });
 
   const server = http.createServer(createRequestListener(routes));
   server.listen(PORT, '127.0.0.1', () => {

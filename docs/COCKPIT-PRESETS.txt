@@ -1,0 +1,436 @@
+===============================================================================
+ RAYNIX OPERATIONS COCKPIT — PRESET REFERENCE
+ Every preset in the cockpit, what it does, and how the preset system works.
+ Verified against the running agents in MODE=mock on 2026-07-28.
+===============================================================================
+
+Start the cockpit:   npm run cockpit        (UI http://localhost:3210)
+Bridge only:         npm run cockpit:server (127.0.0.1:4310)
+
+-------------------------------------------------------------------------------
+ 0. HOW PRESETS WORK  (read this first — it explains every label on screen)
+-------------------------------------------------------------------------------
+
+1. A preset is an INPUT, never an output.
+   The cockpit sends the preset to the real agent function and renders whatever
+   comes back. No screen text is written in advance.
+
+2. Canned model output is keyed by MESSAGE ID, not by text.
+   In MODE=mock the LLM adapter answers only for a registered key such as
+   "intent:wa-msg-002". That is how the suite's own demos run deterministically.
+
+3. Therefore: EDIT THE TEXT AND THE ID CHANGES.
+   If you type over a preset, the cockpit sends it with a fresh id, no canned
+   output exists, and the agent takes its real cautious path. This is deliberate
+   — it stops canned output from being attached to text you wrote.
+
+4. The chip under the composer always says which path is live:
+     "canned LLM fixture" = deterministic model output exists for this message
+     "cautious path"      = none exists; the agent falls back to its safe route
+
+5. Two sources of presets:
+     - the suite's own fixtures (shared/fixtures, agents/*/fixtures)
+     - cockpit-local presets, registered through the SAME public API the agents
+       use (llm.registerMockResponses). Cockpit ids start with "ck-".
+
+6. Nothing here changes agent code. Adding presets never touches agents/ or
+   shared/, and `npm run demo:all` stays 9/9 green.
+
+-------------------------------------------------------------------------------
+ 1. SIMULATED CLOCK  (top bar — several presets only make sense at a set time)
+-------------------------------------------------------------------------------
+
+  2026-07-12 07:00Z  morning                 default; fixture universe
+  2026-07-12 08:00Z  check-in round          P4 overdue sweep finds TRIP-998
+  2026-07-12 09:30Z  late morning            P6 status queries
+  2026-07-13 02:00Z  4h to recall deadline   P8 pre-deadline escalation fires
+  2026-07-13 07:00Z  recall deadline passed  P8 marks silent outlets overdue
+  2026-07-13 10:00Z  desk follow-ups due     P1 24h follow-up nudges
+  2026-07-31 05:00Z  month-end               P3 month-end report becomes due
+
+The fixtures are dated 2026-07-12, so this instant is what the agents receive
+as "now" — exactly the value the demo scripts pass.
+
+===============================================================================
+ P1 — COMPLAINT & DELIVERY DESK          15 presets  (6 fixtures + 9 cockpit)
+===============================================================================
+Outcome column = the action the desk actually returned when this file was made.
+
+--- FIXTURE PRESETS -----------------------------------------------------------
+
+[wa-msg-001]  WhatsApp · AR · "where is my order?"          -> faq_answered
+  وين طلبي؟ المفروض يوصل اليوم الصباح، رقم الطلب SO-1043
+  A status question. Answered from the knowledge base, no ticket opened.
+
+[wa-msg-002]  WhatsApp · EN · "wrong item received"         -> ticket_opened
+  We received the wrong item in order SO-1038 — we ordered surgical gloves
+  size M but got size S. We need a replacement urgently before Sunday's
+  clinic day.
+  Complaint: ticket opened, replacement policy quoted, graded routine.
+
+[wa-msg-003]  WhatsApp · AR · "short shipment"              -> ticket_opened
+  الشحنة وصلت ناقصة صندوقين شاش معقم من أصل ١٠ صناديق، رقم الفاتورة
+  INV-2207. نرجو التعويض بأسرع وقت.
+  Arabic shortage complaint, ticket opened, answered in Arabic.
+
+[wa-msg-004]  WhatsApp · EN · "delivery hours (Eid)"        -> faq_answered
+  What are your delivery hours during Eid week? We want to schedule a
+  large order.
+  Policy question answered from the knowledge base.
+
+[em-msg-001]  Email · EN · "late, CRITICAL"                 -> ticket_escalated
+  Subject: Late delivery — PO-5521
+  Dear team, our order against PO-5521 (surgical gloves) is now two days
+  late. We are running low and have procedures scheduled. Please confirm a
+  delivery date today.
+  Procedures scheduled + low stock => critical => escalated to a human
+  manager (3 messages out: customer reply + manager WhatsApp + manager email).
+
+[em-msg-002]  Email · AR · "order status"                   -> faq_answered
+  Subject: استفسار عن حالة الطلب
+  السلام عليكم، نرجو تزويدنا بحالة الطلب SO-1051 وموعد التسليم المتوقع.
+  شكراً لكم.
+  Arabic email, answered in Arabic on the channel it arrived on.
+
+--- COCKPIT PRESETS -----------------------------------------------------------
+
+[ck-wa-101]  WhatsApp · AR · "cold-chain breach"            -> ticket_escalated
+  الأنسولين وصل اليوم والثلج ذايب ودرجة الحرارة داخل الصندوق ١٤ مئوية.
+  ما نقدر نصرفه للمرضى، نبي حل الآن.
+  Temperature-sensitive product + patient impact => critical, escalated,
+  and every word of it handled in Arabic.
+
+[ck-em-102]  Email · EN · "short by 3 boxes"                -> ticket_opened
+  Subject: Short shipment on SO-1062
+  Good morning, the delivery against SO-1062 arrived this morning with 7
+  boxes of alcohol swabs instead of the 10 we ordered. Please arrange the
+  missing 3 boxes with the next run and confirm.
+  Routine shortage by email. Ticket opened, no escalation.
+
+[ck-wa-103]  WhatsApp · AR · "short shelf life"             -> ticket_opened
+  استلمنا الشحنة اليوم بس تاريخ الصلاحية بعد شهرين بس. عادة تكون سنة على
+  الأقل، نحتاج بديل بصلاحية أطول.
+  A quality complaint with no immediate patient impact — graded ROUTINE.
+  Shows that not everything becomes an emergency.
+
+[ck-wa-104]  WhatsApp · EN · "damaged sterile packs"        -> ticket_escalated
+  Two cartons of IV administration sets arrived with the outer packaging
+  torn open. We cannot confirm sterility and we have infusions scheduled
+  this afternoon.
+  Critical over WhatsApp in English (the other critical is Arabic/email):
+  sterility cannot be assured, so a human is brought in.
+
+[ck-em-105]  Email · EN · "how to escalate?"                -> faq_answered
+  Subject: How do we flag an urgent case?
+  Hello, what is the correct way to raise an urgent issue with your desk so
+  it reaches a person quickly? We want to brief our night staff.
+  Covered by the knowledge base => answered, no ticket at all.
+
+[ck-wa-106]  WhatsApp · EN · "not in the KB"                -> faq_answered
+  Can you keep frozen vaccines at minus 70 degrees in your warehouse for us
+  until December?
+  The KB has no article on frozen storage. Retrieval is loose so the nearest
+  articles are still passed to the responder — and the reply SAYS what is not
+  covered and passes the specifics to a human instead of inventing a policy.
+  Read the reply text: this is the grounding rule doing its job.
+
+[ck-wa-107]  WhatsApp · AR · "thank-you note"               -> routed_to_team
+  شكراً جزيلاً للمندوب، وصل قبل الموعد والتعامل كان ممتاز. الله يعطيكم
+  العافية.
+  Neither complaint nor question => intent OTHER => still opens a tracked
+  ticket so a human sees it. Nothing is silently dropped.
+
+[ck-wa-199]  WhatsApp · EN · "ambiguous 👍"  (NO CANNED OUTPUT)
+                                                            -> routed_to_team
+  👍
+  Nothing to classify. The desk never guesses: safe acknowledgement plus a
+  ticket for a human. The composer chip flips to "cautious path".
+
+[ck-wa-198]  WhatsApp · AR · "one-word when?"  (NO CANNED OUTPUT)
+                                                            -> routed_to_team
+  متى؟
+  The same cautious path, in Arabic — the acknowledgement comes back in the
+  customer's language.
+
+OTHER P1 CONTROLS
+  Reset                      wipe desk tables, re-seed the contact list
+  Run cycle (all channels)   pull all 6 fixture messages in one pass
+  Follow-ups (24h rule)      set the clock to 13 Jul 10:00 first
+  Send the same preset twice => "duplicate — already handled" (real idempotency)
+
+===============================================================================
+ P2 — INVOICE MATCHING                    9 documents (6 in the batch folder
+                                                       + 3 inspector-only)
+===============================================================================
+"batch"     = lives in agents/02-invoice-matching/fixtures/invoices/ and is
+              ingested by "Run full batch"
+"inspector" = a cockpit document; the inspector can open it, the batch never
+              sees it (the agent's folder is not modified by the cockpit)
+
+  ID            Where       Result        Variance   What it shows
+  ------------- ----------- ------------- ---------- --------------------------
+  INV-7001      batch       clean            0.00    gloves billed as ordered
+  INV-7002      batch       price_var      150.00    34.00 billed vs 32.50 on PO
+  INV-7003      batch       qty_var       1450.00    40 billed, 30 received
+  INV-7004      batch       missing_grn   3300.00    billed before any receipt
+  INV-7005      batch       missing_po    1980.00    PO-9999 not in the ERP
+  INV-7999      batch       parse_failed      —      corrupt scan; real guard
+  CK-INV-8001   inspector   qty_var        850.00    60 billed, 50 received
+  CK-INV-8002   inspector   qty_var        900.00    extra line never ordered
+  CK-INV-8003   inspector   clean            0.00    corrected version of 7003
+
+CK-INV-8001  Gulf Medical, PO-5521, 60 boxes of gloves at SAR 85.00, with the
+             note "quantity revised upward after a verbal request from the
+             ward". GRN-9002 records 50 received. The verbal-request note
+             carries no weight with the matcher.
+
+CK-INV-8002  Riyadh Pharma, PO-5522. The gauze line matches the PO exactly
+             (100 @ 32.50), then adds 20 disposable aprons "as a goodwill
+             top-up" that were never ordered — an added line item nobody
+             approved, which is a different leak from a price error.
+
+CK-INV-8003  Gulf Medical, PO-5523, billed for the 30 IV kits actually
+             delivered instead of the 40 ordered. Clean, auto-cleared, no
+             human needed — the fixed version of INV-7003.
+
+NOTE: editing a document's text sends it with a new id, so no canned parser
+output applies and the real "document could not be parsed" guard runs. That is
+the same rail as P1's free text.
+
+===============================================================================
+ P4 — DRIVER CHECK-IN                      8 replies  (3 fixtures + 5 cockpit)
+===============================================================================
+Press Reset (seeds the board) then "Send check-in round" before replying.
+
+[reply-301]  TRIP-301 · AR                          -> en_route   +0   (0 msgs)
+  في الطريق الحين، أوصل العيادة خلال ٢٠ دقيقة إن شاء الله
+  Normal reply. Board keeps en_route, check-in recorded, nobody alerted.
+
+[reply-302]  TRIP-302 · EN                          -> delayed   +45   (2 msgs)
+  Stuck at a checkpoint on the highway, will be around 45 minutes late. Sorry
+  Coordinator alerted + Sunrise Pharmacy notified in ENGLISH with a
+  Claude-drafted notice.
+
+[reply-999]  TRIP-999 · EN  (NO CANNED OUTPUT)      -> unknown    +0   (1 msg)
+  👍
+  Status NOT guessed. The board is left alone, the check-in is still recorded,
+  and the coordinator is asked to call the driver.
+
+[ck-reply-401]  TRIP-301 · AR                       -> delivered  +0   (0 msgs)
+  وصلت العيادة وسلمت الشحنة كاملة واستلم المسؤول
+  Trip closes on the board; the driver drops off the active list.
+
+[ck-reply-402]  TRIP-999 · EN                       -> delayed   +90   (2 msgs)
+  Truck broke down on the ring road, recovery is on the way, at least 90
+  minutes
+  No canned outlet notice exists for TRIP-999, so the notice falls back to the
+  BILINGUAL TEMPLATE rather than being invented. Compare with reply-302.
+
+[ck-reply-403]  TRIP-998 · AR                       -> delayed   +30   (2 msgs)
+  وصلت للمستوصف بس مقفل ومحد يرد على الجوال. أنتظر نص ساعة وإذا ما فتحوا
+  أرجع بالشحنة.
+  Arrived but cannot hand over. TRIP-998 has a canned ARABIC notice, so the
+  outlet hears about it in Arabic.
+
+[ck-reply-404]  TRIP-302 · EN                       -> en_route   +0   (0 msgs)
+  Traffic is heavy on the way out of the city but I should still make the
+  window, maybe five minutes over.
+  Mentions a hold-up but promises the window. No delay is raised just because
+  the word "traffic" appears.
+
+[ck-reply-405]  TRIP-302 · AR                       -> delivered  +0   (0 msgs)
+  سلمت الطلب للصيدلية ووقعوا الاستلام، راجع للمستودع الحين.
+  A delayed trip that ends well: delayed -> delivered.
+
+OTHER P4 CONTROLS
+  Sweep overdue (+15m grace)  at clock 08:00, TRIP-998 is auto-flagged
+                              60 minutes past its 07:00 ETA
+  Run full cycle              sync + check-ins + all fixture replies + sweep
+
+===============================================================================
+ P6 — LIVE STOCK & DELIVERY STATUS        10 queries (7 fixtures + 3 cockpit)
+===============================================================================
+The Desk alone / Plug-in on switch is real: "desk alone" runs in the bridge
+process, which never registers the tool; "plug-in on" runs in a fresh child
+process that does. Suggested clock: 12 Jul 09:30.
+
+[ls-msg-000]  WA · EN · DESK ALONE                        -> routed_to_team
+  Any update on TRIP-302 please?
+  The "before" half. No live data source, so a ticket is opened and the
+  question goes to a human.
+
+[ls-msg-001]  WA · EN · TOOL ON                           -> status_answered
+  Any update on TRIP-302 please?      resolved: delivery
+  Same question, real answer: status, last check-in and ETA from the records.
+
+[ls-msg-002]  WA · AR                                     -> status_answered
+  متى توصل شحنتنا اليوم؟               resolved: delivery
+  No reference quoted: the sender's own outlet is matched to today's trips.
+
+[ls-msg-003]  Email · EN                                  -> status_answered
+  Subject: Sterile gauze availability     resolved: stock
+  Do you have sterile gauze in stock? We need 20 boxes urgently.
+  Gauze is below its reorder level, so the answer says "limited stock" with
+  the real number instead of promising 20 boxes.
+
+[ls-msg-004]  WA · AR                                     -> status_answered
+  هل القفازات متوفرة عندكم حالياً؟       resolved: stock
+  The Arabic product word maps to the glove SKU through the bilingual term
+  list — content, not code.
+
+[ls-msg-005]  WA · EN                                     -> faq_answered
+  Where is order SO-9999? It was due this morning.
+                                        unresolved: SO-9999
+  Sales-order refs have no live endpoint. The tool declines the WHOLE query
+  and the desk's own safe path answers instead.
+
+[ls-msg-006]  WA · EN                                     -> status_answered
+  Is TRIP-301 still arriving today? And do you have alcohol swabs available?
+                                        resolved: delivery + stock
+
+[ck-ls-201]  WA · AR                                      -> status_answered
+  وين شحنة TRIP-301؟ وهل الشاش المعقم متوفر عندكم؟
+                                        resolved: delivery + stock
+  Both kinds in one Arabic message; the gauze is reported as limited with the
+  real figure.
+
+[ck-ls-202]  WA · EN                                      -> faq_answered
+  Do you have SKU-XRAY-99 in stock? We need 5 boxes this week.
+                                        unresolved: SKU-XRAY-99
+  An item code that is not in the stock system. Unresolvable, so the tool
+  declines rather than answering about a different product, and the reply
+  asks for the product name instead of guessing.
+
+[ck-ls-203]  WA · EN                                      -> faq_answered
+  Any update on our delivery today?
+                                        resolved: nothing
+  A delivery question from a sender the contact list cannot tie to an outlet,
+  so there is no trip to match. Nothing resolves; the desk answers from the
+  knowledge base.
+
+TIP: "Resolve only" runs the deterministic lookup by itself — references and
+bilingual terms matched against live records, with no reply and no writes.
+
+===============================================================================
+ P5 — STOCK-OUT EARLY-WARNING              5 consumption scenarios
+===============================================================================
+No message and no model here — a scenario is a SKU plus a daily rate to
+substitute into the consumption feed. Everything that comes back is
+computeAssessment()'s own arithmetic.
+
+  Scenario                    SKU            Rate   Cover before -> after
+  --------------------------- -------------- ------ -------------------------
+  Swabs: usage triples        SKU-ALC-70      120   6.5 amber -> 2.2 red
+  Gauze: flu-season demand    SKU-GZE-10       45   3.6 red   -> 2.0 red
+  IV kits: extra theatre list SKU-IVK-01       20   2.9 red   -> 1.8 red
+  N95: consumption feed fixed SKU-MSK-N95      25   n/a unknown -> 32 ok
+  Gloves: quiet week          SKU-GLV-M        12   14  ok    -> 35 ok
+
+  "Recompute"          runs the assessment only
+  "Recompute & alert"  also calls the agent's deduping raiseAlerts(), so a
+                       genuine escalation (amber -> red) creates exactly one
+                       new alert and a repeat creates none
+
+The N95 scenario is the interesting one: it starts as a DATA GAP (the feed
+reports no usable rate, so the agent refuses to predict and surfaces it for a
+human) and turns into a normal forecast the moment a rate exists.
+
+===============================================================================
+ P3 / P7 / P8 — INPUTS THAT ARE NOT MESSAGES
+===============================================================================
+
+P3 REPORT TEMPLATES (2)
+  daily-ops         Daily Operations Report — due every day
+                    sections: delivery status, stock position, open POs
+                    recipients: Operations Manager (email), Ops group (WhatsApp)
+  monthly-summary   Month-End Summary Report — due on the last day of the month
+                    sections: procurement & receiving, inventory, KPI summary
+                    recipients: General Manager (email), Finance (email)
+  Set the clock to 31 Jul to see the month-end template become due.
+  The KPI-summary section has NO canned narrative, so it ships the agent's
+  deterministic fallback line — labelled on screen.
+
+P7 SCHEDULED AUDITS (3)
+  AUD-2026-001  SFDA_GDP               2026-08-15  4/6 docs ready, 2 gaps
+                gaps: pest_control_records EXPIRED (2026-08-01 < audit date),
+                      staff_training_records MISSING
+  AUD-2026-002  SFDA_RECALL_READINESS  2026-09-01  3/3 docs, complete
+  AUD-2026-003  ISO_9001               2026-10-05  NO CHECKLIST TEMPLATE
+                => nothing compiled, surfaced for a human to define the list
+
+P8 RECALL NOTICES (2)
+  RCL-2026-101  Sterile gauze 10x10cm, batch GZ-2206-B, CRITICAL
+                deadline 2026-07-13 06:00Z, outlets OUT-001/002/003
+  RCL-2026-102  Alcohol swabs 70%, batch AL-2601, routine
+                deadline 2026-07-15 06:00Z, outlets OUT-002/OUT-004
+                OUT-004 is NOT in the contact list => unreachable, logged
+                every cycle, left for a human to fix the outlet data
+  Clock 13 Jul 02:00 => pre-deadline escalation (once)
+  Clock 13 Jul 07:00 => silent outlets marked overdue + escalation (once)
+
+===============================================================================
+ SUGGESTED 3-MINUTE WALKTHROUGH
+===============================================================================
+ 1. P1: Reset. Send "AR · cold-chain breach" — Arabic reply, escalation,
+    manager notices. Then send it again: "duplicate — already handled".
+ 2. P1: Send "EN · ambiguous 👍" — the cautious path, labelled.
+ 3. P2: Open INV-7003, press "Parse & match" — three-way panel, 1450.00 SAR.
+    Then INV-7999 — the parser refuses the corrupt scan.
+ 4. P6: switch to "Desk alone", send "trip status (desk alone)". Switch to
+    "Plug-in on", send "trip status (tool on)". Same question, two answers.
+ 5. P5: pick "N95: consumption feed fixed" and press Recompute — a data gap
+    becomes a forecast.
+ 6. P8: set the clock to "4h to recall deadline", press "Run recall cycle" —
+    the countdown turns amber and the escalation fires.
+ 7. Toggle the interface to Arabic at any point: the whole cockpit mirrors.
+
+===============================================================================
+ ADDING YOUR OWN PRESET
+===============================================================================
+Files (all under cockpit/server/presets/):
+  p1.ts  desk messages          p2.ts  invoice documents
+  p4.ts  driver replies         p5.ts  consumption scenarios
+  p6.ts  status queries
+
+Steps for a message preset:
+  1. Add an entry to the array with a NEW id starting with "ck-".
+  2. Register its canned model output in the same file's mock map. Which keys
+     you need depends on the path you want:
+        P1 complaint  -> intent:<id>, severity:<id>, respond:<id>
+        P1 FAQ/status -> intent:<id>, respond:<id>
+        P1 cautious   -> register nothing (llmFixture: false)
+        P4 reply      -> checkin_parse:<id>   (+ outlet_notice:<TRIP-ID> if you
+                         want a drafted notice instead of the template)
+        P6 query      -> intent:<id> and status:<id> when the tool answers,
+                         intent:<id> and respond:<id> when it declines
+        P2 document   -> invoice_parse:<id>
+  3. Set llmFixture true/false so the chip tells the truth.
+  4. Restart the bridge (npm run cockpit:server or npm run cockpit).
+
+GOTCHAS LEARNED THE HARD WAY
+  * If a path ends in a customer reply and you do NOT register respond:<id>,
+    the desk sends the literal "[MOCK LLM] deterministic reply for prompt..."
+    placeholder to the customer. Always register the reply for FAQ/status
+    presets. (Both ck-wa-106 and ck-ls-202 were caught by this.)
+  * P6 "plug-in on" runs in a CHILD PROCESS. Registrations made in the bridge
+    do not carry over — cockpit/server/children/p6-run.ts registers them again.
+  * The desk deduplicates by message id, so a preset only runs once per Reset.
+    That is why P6 ships the same question under two ids (ls-msg-000/001).
+  * The P1 KB matcher scores loosely; almost any English sentence matches
+    something, so a true "no KB coverage" path is hard to trigger with prose.
+  * Do not add documents to agents/02-invoice-matching/fixtures/invoices/ —
+    the P2 demo asserts on that folder's contents. Cockpit documents live in
+    cockpit/server/presets/p2.ts instead.
+
+===============================================================================
+ HONESTY RULES THESE PRESETS EXIST TO DEMONSTRATE
+===============================================================================
+  * The agent never guesses: 👍 / "متى؟" / an unknown SKU / an unverifiable
+    order reference all end with a human, not an invented answer.
+  * Availability is stated as it is: "limited stock" with the real number.
+  * Regulatory messages (P8) are templates, never model-written.
+  * A data gap is surfaced (N95), never hidden.
+  * An outlet that cannot be reached (OUT-004) is reported every single cycle.
+  * Everything is synthetic: no patient or client data, no real keys, no
+    outbound network calls. The bridge refuses to start unless MODE=mock.
+===============================================================================
